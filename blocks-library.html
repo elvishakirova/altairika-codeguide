@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altairika · Библиотека блоков</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&family=Tiny5&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'AsgardFitX';
+  src: url('Asgard-FitXbold (Altairika).ttf') format('truetype');
+  font-weight: 700; font-display: swap;
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:'Onest',sans-serif; font-size:16px; line-height:1.65; color:#2D1B4E; background:#fff; overflow-x:hidden; }
+img { max-width:100%; display:block; }
+a { text-decoration:none; color:inherit; }
+
+/* ── ТОКЕНЫ ── */
+:root {
+  --bg-dark: #1C0134;
+  --bg-lavender: #F7F5FF;
+  --bg-white: #fff;
+  --gradient: linear-gradient(135deg,#4D00E7 0%,#A478FC 100%);
+  --text-heading: #1A0826;
+  --text-body: #2D1B4E;
+  --text-muted: rgba(45,27,78,.55);
+  --muted-dark: rgba(255,255,255,.65);
+  --purple: #7B2DBF;
+  --orange: #FFAF00;
+  --border-l: rgba(26,8,38,.12);
+  --border-d: rgba(255,255,255,.12);
+  --shadow: 0 4px 32px rgba(90,20,160,.12);
+  --r: 20px;
+}
+
+/* ── ТИПОГРАФИКА ── */
+h1 { font-family:'AsgardFitX','Onest',sans-serif; font-size:clamp(32px,5vw,80px); font-weight:700; line-height:1; text-transform:uppercase; }
+h2 { font-family:'AsgardFitX','Onest',sans-serif; font-size:clamp(24px,3.5vw,52px); font-weight:700; line-height:1.05; text-transform:uppercase; }
+h3 { font-family:'Onest',sans-serif; font-size:24px; font-weight:700; line-height:1.3; margin-bottom:8px; }
+@media(max-width:768px){ h3 { font-size:18px; } }
+
+.eyebrow { font-family:'Tiny5',monospace; font-size:13px; text-transform:uppercase; letter-spacing:.18em; display:inline-block; margin-bottom:12px; }
+
+/* ── СЕТКА ── */
+.container { max-width:1200px; margin:0 auto; padding:0 20px; }
+
+/* ── СЕКЦИИ ── */
+.section { padding:80px 0; }
+.section--white { background:var(--bg-white); }
+.section--lavender { background:var(--bg-lavender); }
+.section--dark { background:var(--bg-dark); }
+.section--gradient { background:var(--gradient); }
+
+.section--white .eyebrow,
+.section--lavender .eyebrow { color:var(--purple); }
+.section--dark .eyebrow,
+.section--gradient .eyebrow { color:rgba(255,255,255,.6); }
+
+.section--dark h2,.section--dark h3,.section--dark p { color:#fff; }
+.section--gradient h2,.section--gradient h3,.section--gradient p { color:#fff; }
+.section--dark .text-muted { color:rgba(255,255,255,.65); }
+.section--gradient .text-muted { color:rgba(255,255,255,.75); }
+
+.section-intro { max-width:640px; margin-bottom:56px; }
+.section-intro h2 { margin-top:8px; }
+.section-intro p { font-size:18px; color:var(--text-body); margin-top:16px; }
+.section--dark .section-intro p,.section--gradient .section-intro p { color:rgba(255,255,255,.75); }
+
+/* ── КНОПКИ ── */
+.btn { display:inline-flex; align-items:center; gap:8px; padding:14px 28px; border-radius:100px; font-family:'Onest',sans-serif; font-size:16px; font-weight:700; cursor:pointer; border:none; transition:opacity .2s; }
+.btn:hover { opacity:.85; }
+.btn-primary { background:var(--gradient); color:#fff; }
+.btn-outline { background:transparent; color:#fff; border:2px solid rgba(255,255,255,.4); }
+.btn-outline-dark { background:transparent; color:var(--purple); border:2px solid var(--purple); }
+
+/* ── КАРТОЧКИ ── */
+.card { background:#fff; border-radius:var(--r); padding:28px; }
+.card--shadow { box-shadow:var(--shadow); }
+.card--border { border:1.5px solid var(--border-l); }
+.card--dark { background:rgba(255,255,255,.06); border:1.5px solid var(--border-d); }
+
+/* ── ICON-WRAP ── */
+.icon-wrap { width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0; color:#fff; }
+.icon-wrap--gradient { background:var(--gradient); }
+.icon-wrap--orange { background:var(--orange); color:#1A0826; }
+.icon-wrap--white { background:rgba(255,255,255,.15); }
+
+/* ── ПЛЕЙСХОЛДЕР ИЗОБРАЖЕНИЯ ── */
+.img-ph { border-radius:var(--r); overflow:hidden; width:100%; }
+.img-ph-inner { background:linear-gradient(135deg,#C4B0F5 0%,#8A5CF5 100%); display:flex; align-items:center; justify-content:center; }
+.img-ph-inner svg { opacity:.25; }
+
+/* ── НАВИГАЦИЯ БИБЛИОТЕКИ ── */
+.lib-nav { position:sticky; top:0; z-index:100; background:var(--bg-dark); border-bottom:1px solid rgba(255,255,255,.1); padding:0 20px; }
+.lib-nav-inner { max-width:1200px; margin:0 auto; display:flex; gap:4px; overflow-x:auto; padding:12px 0; }
+.lib-nav a { font-family:'Tiny5',monospace; font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:rgba(255,255,255,.5); white-space:nowrap; padding:6px 12px; border-radius:100px; transition:.2s; }
+.lib-nav a:hover { color:#fff; background:rgba(255,255,255,.1); }
+
+/* ── МЕТКИ ВАРИАНТОВ ── */
+.variant-label { font-family:'Tiny5',monospace; font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:rgba(255,255,255,.4); background:var(--bg-dark); display:inline-block; padding:6px 14px; border-radius:100px; margin-bottom:20px; }
+.variant-divider { background:var(--bg-dark); padding:24px 20px 8px; }
+.variant-divider .container { display:flex; align-items:center; gap:16px; }
+.variant-divider hr { flex:1; border:none; border-top:1px solid rgba(255,255,255,.1); }
+
+/* ── УТИЛИТЫ ── */
+.mt-8 { margin-top:8px; }
+.mt-16 { margin-top:16px; }
+.mt-24 { margin-top:24px; }
+.mt-32 { margin-top:32px; }
+.mt-40 { margin-top:40px; }
+.gap-8 { gap:8px; }
+.gap-16 { gap:16px; }
+.gap-24 { gap:24px; }
+.text-muted { color:var(--text-muted); }
+
+/* ========================================================
+   1. IMAGE + TEXT
+   ======================================================== */
+.split-img { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+.split-img--reverse { direction:rtl; }
+.split-img--reverse > * { direction:ltr; }
+@media(max-width:860px){ .split-img { grid-template-columns:1fr; } }
+
+.split-img .img-ph-inner { aspect-ratio:4/3; }
+.split-img--tall .img-ph-inner { aspect-ratio:3/4; }
+
+.split-text h2 { margin-top:8px; }
+.split-text p { font-size:18px; color:var(--text-body); margin-top:16px; margin-bottom:28px; }
+.section--dark .split-text p { color:rgba(255,255,255,.75); }
+
+.split-text ul { list-style:none; display:flex; flex-direction:column; gap:12px; margin-bottom:32px; }
+.split-text ul li { display:flex; align-items:flex-start; gap:12px; font-size:16px; color:var(--text-body); }
+.split-text ul li svg { flex-shrink:0; margin-top:3px; color:var(--purple); }
+.section--dark .split-text ul li { color:rgba(255,255,255,.8); }
+.section--dark .split-text ul li svg { color:#A478FC; }
+
+/* ========================================================
+   2. IMAGE + CARDS
+   ======================================================== */
+.split-cards-grid { display:grid; grid-template-columns:2fr 3fr; gap:40px; align-items:start; }
+.split-cards-grid--reverse { direction:rtl; }
+.split-cards-grid--reverse > * { direction:ltr; }
+@media(max-width:860px){ .split-cards-grid { grid-template-columns:1fr; } }
+
+.split-cards-grid .img-ph-inner { aspect-ratio:3/4; }
+.cards-2x2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.cards-col { display:flex; flex-direction:column; gap:16px; }
+.feature-card { border-radius:var(--r); padding:24px; }
+.feature-card h3 { font-size:18px; margin-bottom:6px; }
+.feature-card p { font-size:15px; color:var(--text-muted); }
+.section--dark .feature-card p,.section--gradient .feature-card p { color:rgba(255,255,255,.6); }
+.section--dark .feature-card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); }
+.section--dark .feature-card h3 { color:#fff; }
+
+/* ========================================================
+   3. IMAGE + FACTOIDS
+   ======================================================== */
+.split-facts { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+.split-facts--reverse { direction:rtl; }
+.split-facts--reverse > * { direction:ltr; }
+@media(max-width:860px){ .split-facts { grid-template-columns:1fr; } }
+
+.split-facts .img-ph-inner { aspect-ratio:1/1; }
+
+.facts-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.facts-col { display:flex; flex-direction:column; gap:16px; }
+.fact-card { border-radius:var(--r); padding:24px 20px; display:flex; flex-direction:column; gap:4px; }
+.fact-val { font-family:'AsgardFitX','Onest',sans-serif; font-size:clamp(28px,4vw,48px); font-weight:700; line-height:1; text-transform:uppercase; background:var(--gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.fact-label { font-size:14px; color:var(--text-muted); line-height:1.4; }
+.section--dark .fact-label { color:rgba(255,255,255,.5); }
+.fact-card--dark .fact-val { background:none; -webkit-text-fill-color:#fff; color:#fff; }
+.fact-card--orange .fact-val { background:none; -webkit-text-fill-color:var(--orange); color:var(--orange); }
+
+/* ========================================================
+   4. РАСПИСАНИЕ
+   ======================================================== */
+.schedule-list { display:flex; flex-direction:column; gap:0; }
+.schedule-item { display:grid; grid-template-columns:100px 1fr; gap:24px; padding:20px 0; border-bottom:1px solid var(--border-l); align-items:start; }
+.section--dark .schedule-item { border-color:var(--border-d); }
+.schedule-time { font-family:'Tiny5',monospace; font-size:16px; letter-spacing:.05em; padding-top:4px; }
+.section--dark .schedule-time { color:rgba(255,255,255,.5); }
+.schedule-body h3 { font-size:18px; margin-bottom:4px; }
+.schedule-body p { font-size:14px; color:var(--text-muted); }
+.section--dark .schedule-body p { color:rgba(255,255,255,.5); }
+.schedule-badge { display:inline-block; font-family:'Tiny5',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; padding:3px 10px; border-radius:100px; margin-bottom:6px; }
+.badge--talk { background:rgba(123,45,191,.12); color:var(--purple); }
+.badge--break { background:rgba(255,175,0,.12); color:#A07000; }
+.badge--workshop { background:rgba(77,0,231,.12); color:#4D00E7; }
+.section--dark .badge--talk { background:rgba(164,120,252,.15); color:#A478FC; }
+.section--dark .badge--break { background:rgba(255,175,0,.15); color:var(--orange); }
+.section--dark .badge--workshop { background:rgba(164,120,252,.15); color:#A478FC; }
+
+.schedule-table { width:100%; border-collapse:collapse; }
+.schedule-table th { font-family:'Tiny5',monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; padding:12px 16px; text-align:left; border-bottom:2px solid var(--border-l); color:var(--text-muted); }
+.schedule-table td { padding:16px; border-bottom:1px solid var(--border-l); font-size:15px; vertical-align:top; }
+.schedule-table tr:last-child td { border-bottom:none; }
+.section--dark .schedule-table th { border-color:var(--border-d); color:rgba(255,255,255,.4); }
+.section--dark .schedule-table td { border-color:var(--border-d); color:rgba(255,255,255,.8); }
+
+.schedule-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
+.schedule-card { border-radius:var(--r); padding:24px; }
+.schedule-card-time { font-family:'Tiny5',monospace; font-size:14px; letter-spacing:.08em; margin-bottom:12px; }
+.schedule-card h3 { font-size:17px; margin-bottom:6px; }
+.schedule-card p { font-size:14px; color:var(--text-muted); }
+.section--dark .schedule-card p { color:rgba(255,255,255,.55); }
+.schedule-card-speaker { display:flex; align-items:center; gap:10px; margin-top:16px; }
+.schedule-card-speaker-pic { width:36px; height:36px; border-radius:50%; background:var(--gradient); flex-shrink:0; }
+.schedule-card-speaker-info { font-size:13px; }
+.schedule-card-speaker-name { font-weight:700; }
+.schedule-card-speaker-role { color:var(--text-muted); font-size:12px; }
+.section--dark .schedule-card-speaker-role { color:rgba(255,255,255,.5); }
+
+/* ========================================================
+   5. ОТЗЫВЫ
+   ======================================================== */
+.reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+@media(max-width:860px){ .reviews-grid { grid-template-columns:1fr; } }
+
+.review-card { border-radius:var(--r); padding:28px; display:flex; flex-direction:column; gap:16px; }
+.review-quote { font-size:40px; line-height:1; opacity:.3; font-family:serif; }
+.review-text { font-size:16px; line-height:1.65; flex:1; }
+.section--dark .review-text { color:rgba(255,255,255,.8); }
+.review-author { display:flex; align-items:center; gap:12px; }
+.review-author-pic { width:44px; height:44px; border-radius:50%; background:var(--gradient); flex-shrink:0; }
+.review-author-name { font-weight:700; font-size:15px; }
+.review-author-role { font-size:13px; color:var(--text-muted); }
+.section--dark .review-author-role { color:rgba(255,255,255,.5); }
+.review-stars { display:flex; gap:3px; color:var(--orange); font-size:16px; }
+
+.review-featured { max-width:760px; margin:0 auto; text-align:center; }
+.review-featured .review-quote-mark { font-size:80px; line-height:.8; font-family:serif; background:var(--gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; display:block; margin-bottom:16px; }
+.review-featured .review-text { font-size:22px; line-height:1.55; font-weight:500; }
+.review-featured .review-author { justify-content:center; margin-top:28px; }
+
+.reviews-list { display:flex; flex-direction:column; gap:0; }
+.review-list-item { display:grid; grid-template-columns:auto 1fr; gap:24px; padding:24px 0; border-bottom:1px solid var(--border-l); align-items:start; }
+.section--dark .review-list-item { border-color:var(--border-d); }
+.review-list-item:last-child { border-bottom:none; }
+
+/* ========================================================
+   6. ГАЛЕРЕЯ СО СКРОЛЛОМ
+   ======================================================== */
+.gallery-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin; scrollbar-color:rgba(123,45,191,.3) transparent; padding-bottom:16px; }
+.gallery-scroll::-webkit-scrollbar { height:4px; }
+.gallery-scroll::-webkit-scrollbar-track { background:transparent; }
+.gallery-scroll::-webkit-scrollbar-thumb { background:rgba(123,45,191,.3); border-radius:2px; }
+
+.gallery-strip { display:flex; gap:16px; width:max-content; }
+.gallery-strip .img-ph { width:300px; flex-shrink:0; }
+.gallery-strip .img-ph-inner { aspect-ratio:4/3; }
+.gallery-strip--tall .img-ph { width:220px; }
+.gallery-strip--tall .img-ph-inner { aspect-ratio:3/4; }
+
+.gallery-peek { overflow:hidden; position:relative; }
+.gallery-peek-inner { display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding-bottom:16px; }
+.gallery-peek-inner::-webkit-scrollbar { display:none; }
+.gallery-peek-item { flex:0 0 calc(33.33% - 14px); scroll-snap-align:start; }
+@media(max-width:768px){ .gallery-peek-item { flex:0 0 calc(80% - 14px); } }
+.gallery-peek-item .img-ph-inner { aspect-ratio:4/3; }
+.gallery-peek-caption { font-size:14px; color:var(--text-muted); margin-top:10px; }
+.section--dark .gallery-peek-caption { color:rgba(255,255,255,.5); }
+
+.gallery-filmstrip { overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:12px; }
+.gallery-filmstrip::-webkit-scrollbar { height:3px; }
+.gallery-filmstrip::-webkit-scrollbar-thumb { background:rgba(255,255,255,.25); border-radius:2px; }
+.gallery-filmstrip-inner { display:flex; gap:12px; width:max-content; }
+.gallery-filmstrip-item { width:260px; flex-shrink:0; }
+.gallery-filmstrip-item .img-ph-inner { aspect-ratio:16/9; }
+
+/* ========================================================
+   7. ПЛИТКА ИЗОБРАЖЕНИЙ
+   ======================================================== */
+.mosaic-3col { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+@media(max-width:768px){ .mosaic-3col { grid-template-columns:1fr 1fr; } }
+.mosaic-3col .img-ph-inner { aspect-ratio:3/2; }
+
+.mosaic-asymm { display:grid; grid-template-columns:2fr 1fr 1fr; grid-template-rows:auto auto; gap:16px; }
+@media(max-width:768px){ .mosaic-asymm { grid-template-columns:1fr 1fr; } }
+.mosaic-main { grid-row:1/3; }
+.mosaic-main .img-ph-inner { aspect-ratio:2/3; }
+.mosaic-asymm .img-ph-inner { aspect-ratio:4/3; }
+
+.mosaic-2col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.mosaic-2col .img-ph:nth-child(odd) .img-ph-inner { aspect-ratio:4/3; }
+.mosaic-2col .img-ph:nth-child(even) .img-ph-inner { aspect-ratio:3/4; }
+
+/* ========================================================
+   8. ТАЙМЛАЙН
+   ======================================================== */
+.timeline-h { position:relative; display:grid; grid-template-columns:repeat(5,1fr); gap:0; }
+@media(max-width:860px){ .timeline-h { grid-template-columns:1fr; gap:0; } }
+.timeline-h::before { content:''; position:absolute; top:20px; left:10%; right:10%; height:2px; background:var(--gradient); }
+@media(max-width:860px){ .timeline-h::before { display:none; } }
+.timeline-h-item { display:flex; flex-direction:column; align-items:center; text-align:center; padding:0 8px; position:relative; z-index:1; }
+.timeline-dot { width:40px; height:40px; border-radius:50%; background:var(--gradient); color:#fff; font-family:'AsgardFitX',sans-serif; font-size:16px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-bottom:16px; flex-shrink:0; }
+.timeline-h-item h3 { font-size:16px; margin-bottom:4px; }
+.timeline-h-item p { font-size:14px; color:var(--text-muted); }
+.section--dark .timeline-h-item p { color:rgba(255,255,255,.5); }
+
+.timeline-v { display:flex; flex-direction:column; gap:0; }
+.timeline-v-item { display:grid; grid-template-columns:56px 1fr; gap:0; position:relative; }
+.timeline-v-line { display:flex; flex-direction:column; align-items:center; }
+.timeline-v-dot { width:40px; height:40px; border-radius:50%; background:var(--gradient); color:#fff; font-family:'AsgardFitX',sans-serif; font-size:16px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.timeline-v-connector { flex:1; width:2px; background:linear-gradient(180deg,rgba(77,0,231,.4),rgba(164,120,252,.1)); margin:4px auto 0; }
+.timeline-v-item:last-child .timeline-v-connector { display:none; }
+.timeline-v-body { padding:0 0 36px 24px; }
+.timeline-v-body h3 { font-size:20px; margin-bottom:6px; padding-top:8px; }
+.timeline-v-body p { font-size:15px; color:var(--text-muted); }
+.section--dark .timeline-v-body p { color:rgba(255,255,255,.55); }
+
+.timeline-zz { display:flex; flex-direction:column; gap:48px; }
+.timeline-zz-item { display:grid; grid-template-columns:1fr 48px 1fr; gap:0; align-items:start; }
+@media(max-width:768px){ .timeline-zz-item { grid-template-columns:48px 1fr; } }
+.timeline-zz-item:nth-child(odd) .zz-left { order:1; }
+.timeline-zz-item:nth-child(odd) .zz-mid { order:2; }
+.timeline-zz-item:nth-child(odd) .zz-right { order:3; }
+.timeline-zz-item:nth-child(even) .zz-left { order:3; }
+.timeline-zz-item:nth-child(even) .zz-mid { order:2; }
+.timeline-zz-item:nth-child(even) .zz-right { order:1; }
+@media(max-width:768px){
+  .timeline-zz-item:nth-child(even) .zz-left,
+  .timeline-zz-item:nth-child(even) .zz-right { order:3; }
+  .timeline-zz-item .zz-mid { order:1; }
+}
+.zz-mid { display:flex; flex-direction:column; align-items:center; padding-top:6px; }
+.zz-dot { width:40px; height:40px; border-radius:50%; background:var(--gradient); color:#fff; font-family:'AsgardFitX',sans-serif; font-size:16px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.zz-content { border-radius:var(--r); padding:24px; }
+.section--white .zz-content { border:1.5px solid var(--border-l); }
+.section--lavender .zz-content { background:#fff; box-shadow:var(--shadow); }
+.section--dark .zz-content { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); }
+.zz-content h3 { font-size:20px; margin-bottom:6px; }
+.zz-content p { font-size:15px; color:var(--text-muted); }
+.section--dark .zz-content p { color:rgba(255,255,255,.55); }
+.zz-empty { padding:24px; } /* заглушка для пустой стороны */
+
+/* ── SVG иконки-заглушки внутри img-ph ── */
+.ph-icon { width:64px; height:64px; opacity:.2; }
+</style>
+</head>
+<body>
+
+<!-- НАВИГАЦИЯ -->
+<nav class="lib-nav">
+  <div class="lib-nav-inner">
+    <a href="#img-text">1 · Фото + текст</a>
+    <a href="#img-cards">2 · Фото + карточки</a>
+    <a href="#img-facts">3 · Фото + фактоиды</a>
+    <a href="#schedule">4 · Расписание</a>
+    <a href="#reviews">5 · Отзывы</a>
+    <a href="#gallery">6 · Галерея скролл</a>
+    <a href="#mosaic">7 · Плитка</a>
+    <a href="#timeline">8 · Таймлайн</a>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════
+     1. ИЗОБРАЖЕНИЕ + ТЕКСТ
+     ══════════════════════════════════════════════════════ -->
+
+<div class="variant-divider" id="img-text">
+  <div class="container">
+    <span class="variant-label">1 · Изображение + текст — Вариант A · белый фон · фото слева</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="split-img">
+      <div class="img-ph">
+        <div class="img-ph-inner">
+          <svg class="ph-icon" viewBox="0 0 24 24" fill="white"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+      </div>
+      <div class="split-text">
+        <span class="eyebrow">О продукте</span>
+        <h2>Заголовок секции в два слова</h2>
+        <p>Описание — одно-два предложения о ключевой ценности. Краткость и конкретика работают лучше длинных текстов.</p>
+        <ul>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+            Первый ключевой аргумент — конкретная польза
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+            Второй аргумент — измеримый результат
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+            Третий аргумент — доверие или уникальность
+          </li>
+        </ul>
+        <a href="#" class="btn btn-primary">Целевое действие →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="variant-divider">
+  <div class="container">
+    <span class="variant-label">1 · Изображение + текст — Вариант B · лаванда · фото справа</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--lavender">
+  <div class="container">
+    <div class="split-img split-img--reverse">
+      <div class="img-ph">
+        <div class="img-ph-inner">
+          <svg class="ph-icon" viewBox="0 0 24 24" fill="white"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+      </div>
+      <div class="split-text">
+        <span class="eyebrow">Подраздел</span>
+        <h2>Ещё один заголовок секции</h2>
+        <p>Здесь чуть больше места для подзаголовка — два-три предложения. Раскрываем суть без перегруза.</p>
+        <p style="font-size:16px;color:var(--text-muted);margin-bottom:32px;">Дополнительный абзац с деталями, если нужен контекст или уточнение. Используется редко.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="#" class="btn btn-primary">Главное действие →</a>
+          <a href="#" class="btn btn-outline-dark">Подробнее</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="variant-divider">
+  <div class="container">
+    <span class="variant-label">1 · Изображение + текст — Вариант C · тёмный · цифры-хайлайты</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="split-img">
+      <div class="img-ph">
+        <div class="img-ph-inner" style="background:linear-gradient(135deg,#2D0060 0%,#4D00E7 100%);">
+          <svg class="ph-icon" viewBox="0 0 24 24" fill="white"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+      </div>
+      <div class="split-text">
+        <span class="eyebrow">Результаты</span>
+        <h2>Заголовок на тёмном фоне</h2>
+        <p>Короткий подзаголовок. На тёмном фоне текст должен быть чище и лаконичнее.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0;">
+          <div>
+            <div class="fact-val" style="font-size:36px;">×7,6</div>
+            <div style="font-size:14px;color:rgba(255,255,255,.55);margin-top:4px;">Рост за 4 года</div>
+          </div>
+          <div>
+            <div class="fact-val" style="font-size:36px;">128</div>
+            <div style="font-size:14px;color:rgba(255,255,255,.55);margin-top:4px;">Франшиз по России</div>
+          </div>
+          <div>
+            <div class="fact-val" style="font-size:36px;">16</div>
+            <div style="font-size:14px;color:rgba(255,255,255,.55);margin-top:4px;">Лет на рынке</div>
+          </div>
+          <div>
+            <div class="fact-val" style="font-size:36px;">52</div>
+            <div style="font-size:14px;color:rgba(255,255,255,.55);margin-top:4px;">Региона</div>
+          </div>
+        </div>
+        <a href="#" class="btn btn-primary">Целевое действие →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     2. ИЗОБРАЖЕНИЕ + КАРТОЧКИ
+     ══════════════════════════════════════════════════════ -->
+
+<div class="variant-divider" id="img-cards">
+  <div class="container">
+    <span class="variant-label">2 · Изображение + карточки — Вариант A · белый · 2×2 сетка</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="split-cards-grid">
+      <div class="img-ph">
+        <div class="img-ph-inner">
+          <svg class="ph-icon" viewBox="0 0 24 24" fill="white"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Преимущества</span>
+        <h2 style="margin-top:8px;margin-bottom:24px;">Что входит в предложение</h2>
+        <div class="cards-2x2">
+          <div class="feature-card card--border">
+            <div class="icon-wrap icon-wrap--gradient" style="margin-bottom:16px;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="currentColor"/></svg>
+            </div>
+            <h3>Карточка первая</h3>
+            <p class="text-muted" style="font-size:14px;">Краткое описание пункта — одно-два предложения.</p>
+          </div>
+          <div class="feature-card card--border">
+            <div class="icon-wrap icon-wrap--gradient" style="margin-bottom:16px;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+            </div>
+            <h3>Карточка вторая</h3>
+            <p class="text-muted" style="font-size:14px;">Краткое описание пункта — одно-два предложения.</p>
+          </div>
+          <div class="feature-card card--border">
+            <div class="icon-wrap icon-wrap--gradient" style="margin-bottom:16px;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M22 12H18L15 21L9 3L6 12H2" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+            </div>
+            <h3>Карточка третья</h3>
+            <p class="text-muted" style="font-size:14px;">Краткое описание пункта — одно-два предложения.</p>
+          </div>
+          <div class="feature-card card--border">
+            <div class="icon-wrap icon-wrap--gradient" style="margin-bottom:16px;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M17 21V19A4 4 0 0 0 13 15H5A4 4 0 0 0 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="square"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/><path d="M23 21V19A4 4 0 0 0 17 15" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+            </div>
+            <h3>Карточка четвёртая</h3>
+            <p class="text-muted" style="font-size:14px;">Краткое описание пункта — одно-два предложения.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="variant-divider">
+  <div class="container">
+    <span class="variant-label">2 · Изображение + карточки — Вариант B · лаванда · фото справа · 3 горизонтальные</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--lavender">
+  <div class="container">
+    <div class="split-cards-grid split-cards-grid--reverse">
+      <div class="img-ph">
+        <div class="img-ph-inner">
+          <svg class="ph-icon" viewBox="0 0 24 24" fill="white"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Как это работает</span>
+        <h2 style="margin-top:8px;margin-bottom:28px;">Горизонтальные карточки</h2>
+        <div class="cards-col">
+          <div class="feature-card card--shadow" style="display:flex;gap:20px;align-items:flex-start;">
+            <div class="icon-wrap icon-wrap--gradient" style="flex-shrink:0;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <h3>Первый шаг процесса</h3>
+              <p class="text-muted" style="font-size:14px;">Описание действия — что происходит на этом этапе и почему это важно.</p>
+            </div>
+          </div>
+          <div class="feature-card card--shadow" style="display:flex;gap:20px;align-items:flex-start;">
+            <div class="icon-wrap icon-wrap--gradient" style="flex-shrink:0;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+            </div>
+            <div>
+              <h3>Второй шаг процесса</h3>
+              <p class="text-muted" style="font-size:14px;">Описание действия — что происходит на этом этапе и почему это важно.</p>
+            </div>
+          </div>
+          <div class="feature-card card--shadow" style="display:flex;gap:20px;align-items:flex-start;">
+            <div class="icon-wrap icon-wrap--gradient" style="flex-shrink:0;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M22 12H18L15 21L9 3L6 12H2" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+            </div>
+            <div>
+              <h3>Третий шаг процесса</h3>
+              <p class="text-muted" style="font-size:14px;">Описание действия — что происходит на этом этапе и почему это важно.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="variant-divider">
+  <div class="container">
+    <span class="variant-label">2 · Изображение + карточки — Вариант C · тёмный · 2 крупные</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="split-cards-grid">
+      <div class="img-ph">
+        <div class="img-ph-inner" style="background:linear-gradient(135deg,#2D0060 0%,#4D00E7 100%);">
+          <svg class="ph-icon" viewBox="0 0 24 24" fill="white"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Возможности</span>
+        <h2 style="margin-top:8px;margin-bottom:28px;color:#fff;">Две крупные карточки</h2>
+        <div class="cards-col">
+          <div class="feature-card section--dark" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:28px;">
+            <div class="icon-wrap icon-wrap--gradient" style="margin-bottom:16px;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="currentColor"/></svg>
+            </div>
+            <h3 style="color:#fff;font-size:20px;">Первая большая карточка</h3>
+            <p style="color:rgba(255,255,255,.65);font-size:15px;margin-top:8px;">Расширенное описание — здесь можно разместить два-три предложения, потому что карточек всего две.</p>
+          </div>
+          <div class="feature-card section--dark" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:28px;">
+            <div class="icon-wrap icon-wrap--orange" style="margin-bottom:16px;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+            </div>
+            <h3 style="color:#fff;font-size:20px;">Вторая большая карточка</h3>
+            <p style="color:rgba(255,255,255,.65);font-size:15px;margin-top:8px;">Расширенное описание — здесь можно разместить два-три предложения, потому что карточек всего две.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     3. ИЗОБРАЖЕНИЕ + ФАКТОИДЫ
+     ══════════════════════════════════════════════════════ -->
+
+<div class="variant-divider" id="img-facts">
+  <div class="container">
+    <span class="variant-label">3 · Изображение + фактоиды — Вариант A · белый · 2×2 сетка</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="split-facts">
+      <div class="img-ph">
+        <div class="img-ph-inner">
+          <svg class="ph-icon" viewBox="0 0 24 24" fill="white"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Цифры</span>
+        <h2 style="margin-top:8px;margin-bottom:28px;">Результаты в числах</h2>
+        <div class="facts-grid">
+          <div class="fact-card card--border">
+            <div class="fact-val">128</div>
+            <div class="fact-label">Франшиз по всей России</div>
+          </div>
+          <div class="fact-card card--border">
+            <div class="fact-val">×7,6</div>
+            <div class="fact-label">Рост оборота сети за 4 года</div>
+          </div>
+          <div class="fact-card card--border">
+            <div class="fact-val">1,3 млн</div>
+            <div class="fact-label">Детей в год проходят сеансы</div>
+          </div>
+          <div class="fact-card card--border">
+            <div class="fact-val">16</div>
+            <div class="fact-label">Лет на рынке</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="variant-divider">
+  <div class="container">
+    <span class="variant-label">3 · Изображение + фактоиды — Вариант B · тёмный · фото справа · 3 строчки</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="split-facts split-facts--reverse">
+      <div class="img-ph">
+        <div class="img-ph-inner" style="background:linear-gradient(135deg,#2D0060 0%,#4D00E7 100%);">
+          <svg class="ph-icon" viewBox="0 0 24 24" fill="white"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Масштаб</span>
+        <h2 style="margin-top:8px;margin-bottom:28px;color:#fff;">Три крупных фактоида</h2>
+        <div class="facts-col">
+          <div style="padding:20px 0;border-bottom:1px solid rgba(255,255,255,.1);">
+            <div class="fact-val" style="-webkit-text-fill-color:#fff;color:#fff;font-size:52px;">52</div>
+            <div class="fact-label">Региона присутствия по России</div>
+          </div>
+          <div style="padding:20px 0;border-bottom:1px solid rgba(255,255,255,.1);">
+            <div class="fact-val" style="-webkit-text-fill-color:var(--orange);color:var(--orange);font-size:52px;">83</div>
+            <div class="fact-label">Акционера уже в деле</div>
+          </div>
+          <div style="padding:20px 0;">
+            <div class="fact-val" style="font-size:52px;">IPO</div>
+            <div class="fact-label">Планируемый горизонт выхода</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="variant-divider">
+  <div class="container">
+    <span class="variant-label">3 · Изображение + фактоиды — Вариант C · лаванда · разные размеры</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--lavender">
+  <div class="container">
+    <div class="split-facts">
+      <div class="img-ph">
+        <div class="img-ph-inner">
+          <svg class="ph-icon" viewBox="0 0 24 24" fill="white"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">Рост</span>
+        <h2 style="margin-top:8px;margin-bottom:28px;">Одна большая + три маленьких</h2>
+        <div class="fact-card card--shadow" style="margin-bottom:16px;padding:28px 24px;">
+          <div class="fact-val" style="font-size:64px;">×3,9</div>
+          <div class="fact-label" style="font-size:16px;color:var(--text-body);margin-top:8px;">Рост выручки управляющей компании за последние 4 года</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+          <div class="fact-card card--shadow" style="padding:16px;">
+            <div class="fact-val" style="font-size:28px;">2010</div>
+            <div class="fact-label">Год основания</div>
+          </div>
+          <div class="fact-card card--shadow" style="padding:16px;">
+            <div class="fact-val" style="font-size:28px;">9</div>
+            <div class="fact-label">Стран мира</div>
+          </div>
+          <div class="fact-card card--shadow" style="padding:16px;">
+            <div class="fact-val" style="font-size:28px;">180+</div>
+            <div class="fact-label">VR-программ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     4. РАСПИСАНИЕ
+     ══════════════════════════════════════════════════════ -->
+
+<div class="variant-divider" id="schedule">
+  <div class="container">
+    <span class="variant-label">4 · Расписание — Вариант A · белый · вертикальный список по времени</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-intro">
+      <span class="eyebrow">Программа</span>
+      <h2>Расписание мероприятия</h2>
+      <p>7 июля 2026 · Москва, Цифровое деловое пространство</p>
+    </div>
+    <div class="schedule-list">
+      <div class="schedule-item">
+        <div class="schedule-time">09:30</div>
+        <div class="schedule-body">
+          <span class="schedule-badge badge--break">Регистрация</span>
+          <h3>Открытие и приветственный кофе</h3>
+          <p>Нетворкинг, знакомство с участниками</p>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">10:00</div>
+        <div class="schedule-body">
+          <span class="schedule-badge badge--talk">Доклад</span>
+          <h3>VR-образование: итоги 2025 и стратегия на 2026</h3>
+          <p>Алексей Шаграев · Создатель Яндекс.Репетитор</p>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">10:45</div>
+        <div class="schedule-body">
+          <span class="schedule-badge badge--workshop">Воркшоп</span>
+          <h3>Демо сессия: новые VR-программы и «Зорг»</h3>
+          <p>Практическое знакомство с продуктом в формате живого тура</p>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">12:00</div>
+        <div class="schedule-body">
+          <span class="schedule-badge badge--break">Перерыв</span>
+          <h3>Обед</h3>
+          <p>Нетворкинг, свободное общение</p>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">13:00</div>
+        <div class="schedule-body">
+          <span class="schedule-badge badge--talk">Доклад</span>
+          <h3>Инвестиционный кейс: путь к IPO</h3>
+          <p>Вениамин Кизеев · Основатель WinCorp</p>
+        </div>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">14:00</div>
+        <div class="schedule-body">
+          <span class="schedule-badge badge--workshop">Панель</span>
+          <h3>Q&amp;A: вопросы к команде</h3>
+          <p>Открытая дискуссия с основателями и смарт-акционерами</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="variant-divider">
+  <div class="container">
+    <span class="variant-label">4 · Расписание — Вариант B · тёмный · таблица</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-intro">
+      <span class="eyebrow">Программа</span>
+      <h2 style="color:#fff;">Расписание в формате таблицы</h2>
+      <p>Два потока параллельно</p>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th>Время</th>
+            <th>Поток A · Образование</th>
+            <th>Поток B · Инвестиции</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:rgba(255,255,255,.5);font-family:'Tiny5',monospace;font-size:14px;white-space:nowrap;">09:30</td>
+            <td colspan="2" style="color:rgba(255,255,255,.5);font-style:italic;">Регистрация и кофе для всех участников</td>
+          </tr>
+          <tr>
+            <td style="color:rgba(255,255,255,.5);font-family:'Tiny5',monospace;font-size:14px;white-space:nowrap;">10:00</td>
+            <td><strong style="color:#fff;">VR в школе: практика</strong><br><span style="color:rgba(255,255,255,.5);font-size:13px;">Дорохов В. · 45 мин</span></td>
+            <td><strong style="color:#fff;">Pre-IPO: структура сделки</strong><br><span style="color:rgba(255,255,255,.5);font-size:13px;">Медведко Д. · 45 мин</span></td>
+          </tr>
+          <tr>
+            <td style="color:rgba(255,255,255,.5);font-family:'Tiny5',monospace;font-size:14px;white-space:nowrap;">11:00</td>
+            <td><strong style="color:#fff;">Демо новых программ</strong><br><span style="color:rgba(255,255,255,.5);font-size:13px;">Команда продукта · 60 мин</span></td>
+            <td><strong style="color:#fff;">Финмодель на пальцах</strong><br><span style="color:rgba(255,255,255,.5);font-size:13px;">Ивахин И. · 60 мин</span></td>
+          </tr>
+          <tr>
+            <td style="color:rgba(255,255,255,.5);font-family:'Tiny5',monospace;font-size:14px;white-space:nowrap;">12:00</td>
+            <td colspan="2" style="color:rgba(255,255,255,.5);font-style:italic;">Обед и нетворкинг</td>
+          </tr>
+          <tr>
+            <td style="color:rgba(255,255,255,.5);font-family:'Tiny5',monospace;font-size:14px;white-space:nowrap;">13:00</td>
+            <td colspan="2"><strong style="color:#fff;">Пленарная сессия: Q&amp;A с командой и акционерами</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="variant-divider">
+  <div class="container">
+    <span class="variant-label">4 · Расписание — Вариант C · лаванда · карточки по слотам</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--lavender">
+  <div class="container">
+    <div class="section-intro">
+      <span class="eyebrow">Программа</span>
+      <h2>Формат карточек</h2>
+      <p>Каждый временной слот — отдельная карточка со спикером</p>
+    </div>
+    <div class="schedule-cards">
+      <div class="schedule-card card--shadow">
+        <div class="schedule-card-time" style="color:var(--purple);">10:00 — 10:45</div>
+        <span class="schedule-badge badge--talk" style="margin-bottom:12px;">Доклад</span>
+        <h3>VR-образование сегодня</h3>
+        <p>Тренды рынка, позиция Альтаирики и планы на 2026 год.</p>
+        <div class="schedule-card-speaker">
+          <div class="schedule-card-speaker-pic"></div>
+          <div class="schedule-card-speaker-info">
+            <div class="schedule-card-speaker-name">Дмитрий Медведко</div>
+            <div class="schedule-card-speaker-role">ex Positive Technologies</div>
+          </div>
+        </div>
+      </div>
+      <div class="schedule-card card--shadow">
+        <div class="schedule-card-time" style="color:var(--purple);">11:00 — 12:00</div>
+        <span class="schedule-badge badge--workshop" style="margin-bottom:12px;">Воркшоп</span>
+        <h3>Демо продукта «Зорг»</h3>
+        <p>Живая демонстрация AI-компаньона для детей 6–12 лет.</p>
+        <div class="schedule-card-speaker">
+          <div class="schedule-card-speaker-pic"></div>
+          <div class="schedule-card-speaker-info">
+            <div class="schedule-card-speaker-name">Илья Ивахин</div>
+            <div class="schedule-card-speaker-role">Дважды лучший трекер России</div>
+          </div>
+        </div>
+      </div>
+      <div class="schedule-card card--shadow">
+        <div class="schedule-card-time" style="color:var(--purple);">13:00 — 14:00</div>
+        <span class="schedule-badge badge--talk" style="margin-bottom:12px;">Доклад</span>
+        <h3>Инвестиционный кейс</h3>
+        <p>Финансовая модель, раунд, структура и путь к IPO.</p>
+        <div class="schedule-card-speaker">
+          <div class="schedule-card-speaker-pic"></div>
+          <div class="schedule-card-speaker-info">
+            <div class="schedule-card-speaker-name">Вениамин Кизеев</div>
+            <div class="schedule-card-speaker-role">Основатель WinCorp</div>
+          </div>
+        </div>
+      </div>
+      <div class="schedule-card card--shadow">
+        <div class="schedule-card-time" style="color:var(--purple);">14:00 — 15:00</div>
+        <span class="schedule-badge badge--workshop" style="margin-bottom:12px;">Панель</span>
+        <h3>Q&amp;A с командой</h3>
+        <p>Открытые вопросы к основателям и смарт-акционерам.</p>
+        <div class="schedule-card-speaker">
+          <div class="schedule-card-speaker-pic"></div>
+          <div class="schedule-card-speaker-info">
+            <div class="schedule-card-speaker-name">Вся команда</div>
+            <div class="schedule-card-speaker-role">Модератор — Алексей Шаграев</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     5. ОТЗЫВЫ
+     ══════════════════════════════════════════════════════ -->
+
+<div class="variant-divider" id="reviews">
+  <div class="container">
+    <span class="variant-label">5 · Отзывы — Вариант A · лаванда · три карточки</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--lavender">
+  <div class="container">
+    <div class="section-intro">
+      <span class="eyebrow">Отзывы</span>
+      <h2>Говорят партнёры</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card card--shadow">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Работаем с Альтаирикой три года. Поддержка отвечает быстро, контент обновляется, дети приходят снова — это главный показатель.»</p>
+        <div class="review-author">
+          <div class="review-author-pic"></div>
+          <div>
+            <div class="review-author-name">Марья Кленовская</div>
+            <div class="review-author-role">Сооснователь «ЖизньМарт», акционер</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card card--shadow">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Решение о вступлении принял после первой встречи с командой. Прозрачность, финмодель, живые цифры — ничего лишнего.»</p>
+        <div class="review-author">
+          <div class="review-author-pic"></div>
+          <div>
+            <div class="review-author-name">Алексей Улитенко</div>
+            <div class="review-author-role">Вице-президент Unex (Европа и СНГ)</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card card--shadow">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Редкий случай, когда продукт соответствует презентации. Видел, как дети взаимодействуют с VR — вовлечённость очевидна.»</p>
+        <div class="review-author">
+          <div class="review-author-pic"></div>
+          <div>
+            <div class="review-author-name">Владимир Дорохов</div>
+            <div class="review-author-role">Сооснователь STS Logistic</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="variant-divider">
+  <div class="container">
+    <span class="variant-label">5 · Отзывы — Вариант B · тёмный · крупная цитата по центру</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="review-featured">
+      <span class="review-quote-mark">"</span>
+      <p class="review-text" style="color:rgba(255,255,255,.9);">Редкий случай, когда вся команда говорит на языке цифр. Финмодель, история раундов, прозрачная структура — именно то, что нужно смарт-инвестору перед принятием решения.</p>
+      <div class="review-author" style="justify-content:center;margin-top:28px;">
+        <div class="review-author-pic"></div>
+        <div>
+          <div class="review-author-name" style="color:#fff;">Илья Ивахин</div>
+          <div class="review-author-role">Дважды лучший трекер России, акционер</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="variant-divider">
+  <div class="container">
+    <span class="variant-label">5 · Отзывы — Вариант C · белый · список</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-intro">
+      <span class="eyebrow">Отзывы</span>
+      <h2>Отзывы франчайзи</h2>
+    </div>
+    <div class="reviews-list">
+      <div class="review-list-item">
+        <div>
+          <div style="width:52px;height:52px;border-radius:50%;background:var(--gradient);"></div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap;">
+            <strong style="font-size:16px;">Даурен Токтамысов</strong>
+            <span style="font-size:13px;color:var(--text-muted);">ex-финдиректор Даублби</span>
+            <div class="review-stars" style="font-size:13px;">★★★★★</div>
+          </div>
+          <p style="font-size:15px;color:var(--text-body);line-height:1.6;">«Оборудование чистое, контент регулярно обновляется, поддержка реально работает. За три года ни разу не пожалел о выборе франшизы.»</p>
+        </div>
+      </div>
+      <div class="review-list-item">
+        <div>
+          <div style="width:52px;height:52px;border-radius:50%;background:var(--gradient);"></div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap;">
+            <strong style="font-size:16px;">Денис Газукин</strong>
+            <span style="font-size:13px;color:var(--text-muted);">Серийный предприниматель</span>
+            <div class="review-stars" style="font-size:13px;">★★★★★</div>
+          </div>
+          <p style="font-size:15px;color:var(--text-body);line-height:1.6;">«Запустили точку за 3 недели. Все стандарты понятны, обучение реальное, команда отвечает быстро. Клиентам нравится, повторные визиты идут.»</p>
+        </div>
+      </div>
+      <div class="review-list-item">
+        <div>
+          <div style="width:52px;height:52px;border-radius:50%;background:var(--gradient);"></div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap;">
+            <strong style="font-size:16px;">Мария Аксенова</strong>
+            <span style="font-size:13px;color:var(--text-muted);">Автор энциклопедии «Аванта»</span>
+            <div class="review-stars" style="font-size:13px;">★★★★★</div>
+          </div>
+          <p style="font-size:15px;color:var(--text-body);line-height:1.6;">«Продукт интеллектуально честный. VR действительно работает как образовательный инструмент, а не как аттракцион — это видно по детям.»</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     6. ГАЛЕРЕЯ СО СКРОЛЛОМ
+     ══════════════════════════════════════════════════════ -->
+
+<div class="variant-divider" id="gallery">
+  <div class="container">
+    <span class="variant-label">6 · Галерея скролл — Вариант A · белый · горизонтальная лента</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-intro">
+      <span class="eyebrow">Галерея</span>
+      <h2>Фотографии с мероприятий</h2>
+    </div>
+  </div>
+  <div style="padding:0 20px;">
+    <div class="gallery-scroll">
+      <div class="gallery-strip">
+        <div class="img-ph"><div class="img-ph-inner" style="width:320px;aspect-ratio:4/3;"></div></div>
+        <div class="img-ph"><div class="img-ph-inner" style="width:320px;aspect-ratio:4/3;background:linear-gradient(135deg,#B09AE8,#7B2DBF);"></div></div>
+        <div class="img-ph"><div class="img-ph-inner" style="width:320px;aspect-ratio:4/3;background:linear-gradient(135deg,#9662FF,#4D00E7);"></div></div>
+        <div class="img-ph"><div class="img-ph-inner" style="width:320px;aspect-ratio:4/3;background:linear-gradient(135deg,#C4B0F5,#8A5CF5);"></div></div>
+        <div class="img-ph"><div class="img-ph-inner" style="width:320px;aspect-ratio:4/3;background:linear-gradient(135deg,#7B2DBF,#4D00E7);"></div></div>
+        <div class="img-ph"><div class="img-ph-inner" style="width:320px;aspect-ratio:4/3;background:linear-gradient(135deg,#A478FC,#4D00E7);"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="variant-divider">
+  <div class="container">
+    <span class="variant-label">6 · Галерея скролл — Вариант B · лаванда · карусель с подписями</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--lavender">
+  <div class="container">
+    <div class="section-intro">
+      <span class="eyebrow">Фотографии</span>
+      <h2>Карусель с подписями</h2>
+    </div>
+    <div class="gallery-peek">
+      <div class="gallery-peek-inner">
+        <div class="gallery-peek-item">
+          <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:4/3;"></div></div>
+          <p class="gallery-peek-caption">Форум технологий в образовании с НИУ ВШЭ · 2025</p>
+        </div>
+        <div class="gallery-peek-item">
+          <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:4/3;background:linear-gradient(135deg,#B09AE8,#7B2DBF);"></div></div>
+          <p class="gallery-peek-caption">Демо-день Sber500 · GigaChat · 2026</p>
+        </div>
+        <div class="gallery-peek-item">
+          <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:4/3;background:linear-gradient(135deg,#9662FF,#4D00E7);"></div></div>
+          <p class="gallery-peek-caption">XR Tech Venture Forum, Бельгия · 2019</p>
+        </div>
+        <div class="gallery-peek-item">
+          <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:4/3;background:linear-gradient(135deg,#C4B0F5,#8A5CF5);"></div></div>
+          <p class="gallery-peek-caption">EdTechReview Awards, Индия · 2020</p>
+        </div>
+        <div class="gallery-peek-item">
+          <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:4/3;background:linear-gradient(135deg,#7B2DBF,#4D00E7);"></div></div>
+          <p class="gallery-peek-caption">Открытие нового франчайзи, Казань · 2025</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="variant-divider">
+  <div class="container">
+    <span class="variant-label">6 · Галерея скролл — Вариант C · тёмный · киноплёнка 16:9</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-intro">
+      <span class="eyebrow">Видео и фото</span>
+      <h2 style="color:#fff;">Лента в формате 16:9</h2>
+    </div>
+  </div>
+  <div style="padding:0 20px;">
+    <div class="gallery-filmstrip">
+      <div class="gallery-filmstrip-inner">
+        <div class="gallery-filmstrip-item"><div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:16/9;background:linear-gradient(135deg,#2D0060,#4D00E7);"></div></div></div>
+        <div class="gallery-filmstrip-item"><div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:16/9;background:linear-gradient(135deg,#4D00E7,#A478FC);"></div></div></div>
+        <div class="gallery-filmstrip-item"><div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:16/9;background:linear-gradient(135deg,#7B2DBF,#4D00E7);"></div></div></div>
+        <div class="gallery-filmstrip-item"><div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:16/9;background:linear-gradient(135deg,#A478FC,#4D00E7);"></div></div></div>
+        <div class="gallery-filmstrip-item"><div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:16/9;background:linear-gradient(135deg,#2D0060,#7B2DBF);"></div></div></div>
+        <div class="gallery-filmstrip-item"><div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:16/9;background:linear-gradient(135deg,#4D00E7,#2D0060);"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     7. ПЛИТКА ИЗОБРАЖЕНИЙ
+     ══════════════════════════════════════════════════════ -->
+
+<div class="variant-divider" id="mosaic">
+  <div class="container">
+    <span class="variant-label">7 · Плитка — Вариант A · белый · равные 3 колонки</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-intro">
+      <span class="eyebrow">Галерея</span>
+      <h2>Три равные колонки</h2>
+    </div>
+    <div class="mosaic-3col">
+      <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:3/2;"></div></div>
+      <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:3/2;background:linear-gradient(135deg,#B09AE8,#7B2DBF);"></div></div>
+      <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:3/2;background:linear-gradient(135deg,#9662FF,#4D00E7);"></div></div>
+      <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:3/2;background:linear-gradient(135deg,#C4B0F5,#8A5CF5);"></div></div>
+      <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:3/2;background:linear-gradient(135deg,#7B2DBF,#4D00E7);"></div></div>
+      <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:3/2;background:linear-gradient(135deg,#A478FC,#4D00E7);"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="variant-divider">
+  <div class="container">
+    <span class="variant-label">7 · Плитка — Вариант B · лаванда · асимметричная (1 крупная + 4 маленьких)</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--lavender">
+  <div class="container">
+    <div class="section-intro">
+      <span class="eyebrow">Фотографии</span>
+      <h2>Асимметричная плитка</h2>
+    </div>
+    <div class="mosaic-asymm">
+      <div class="img-ph mosaic-main"><div class="img-ph-inner" style="height:100%;min-height:360px;aspect-ratio:unset;background:linear-gradient(135deg,#C4B0F5,#4D00E7);"></div></div>
+      <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:4/3;background:linear-gradient(135deg,#B09AE8,#7B2DBF);"></div></div>
+      <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:4/3;background:linear-gradient(135deg,#9662FF,#4D00E7);"></div></div>
+      <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:4/3;background:linear-gradient(135deg,#A478FC,#4D00E7);"></div></div>
+      <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:4/3;background:linear-gradient(135deg,#7B2DBF,#2D0060);"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="variant-divider">
+  <div class="container">
+    <span class="variant-label">7 · Плитка — Вариант C · тёмный · 2 колонки разной высоты</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-intro">
+      <span class="eyebrow">Фотографии</span>
+      <h2 style="color:#fff;">Две колонки, разная высота</h2>
+    </div>
+    <div class="mosaic-2col">
+      <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:4/3;background:linear-gradient(135deg,#2D0060,#4D00E7);"></div></div>
+      <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:3/4;background:linear-gradient(135deg,#4D00E7,#A478FC);"></div></div>
+      <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:3/4;background:linear-gradient(135deg,#7B2DBF,#4D00E7);"></div></div>
+      <div class="img-ph"><div class="img-ph-inner" style="aspect-ratio:4/3;background:linear-gradient(135deg,#A478FC,#2D0060);"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     8. ТАЙМЛАЙН / ЭТАПЫ
+     ══════════════════════════════════════════════════════ -->
+
+<div class="variant-divider" id="timeline">
+  <div class="container">
+    <span class="variant-label">8 · Таймлайн — Вариант A · белый · горизонтальный</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--white">
+  <div class="container">
+    <div class="section-intro">
+      <span class="eyebrow">История</span>
+      <h2>Эволюция компании</h2>
+    </div>
+    <div class="timeline-h">
+      <div class="timeline-h-item">
+        <div class="timeline-dot">2010</div>
+        <h3 style="font-size:16px;">Планетарии</h3>
+        <p>Крупнейшая сеть передвижных планетариев России</p>
+      </div>
+      <div class="timeline-h-item">
+        <div class="timeline-dot">2015</div>
+        <h3 style="font-size:16px;">Первый раунд</h3>
+        <p>Привлечение инвестиций, старт масштабирования</p>
+      </div>
+      <div class="timeline-h-item">
+        <div class="timeline-dot">2017</div>
+        <h3 style="font-size:16px;">VR-франшиза</h3>
+        <p>Запуск франшизы, лидерство в детском VR</p>
+      </div>
+      <div class="timeline-h-item">
+        <div class="timeline-dot">2025</div>
+        <h3 style="font-size:16px;">AI · Зорг</h3>
+        <p>Запуск ИИ-компаньона для детей 6–12 лет</p>
+      </div>
+      <div class="timeline-h-item">
+        <div class="timeline-dot">2030</div>
+        <h3 style="font-size:16px;">IPO</h3>
+        <p>Целевой выход на Московскую биржу</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="variant-divider">
+  <div class="container">
+    <span class="variant-label">8 · Таймлайн — Вариант B · лаванда · вертикальный нумерованный</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--lavender">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;">
+      <div>
+        <span class="eyebrow">Этапы</span>
+        <h2 style="margin-top:8px;margin-bottom:16px;">Как стать акционером</h2>
+        <p style="font-size:18px;color:var(--text-body);">Пять простых шагов от заявки до оформления доли в компании.</p>
+      </div>
+      <div class="timeline-v">
+        <div class="timeline-v-item">
+          <div class="timeline-v-line">
+            <div class="timeline-v-dot">1</div>
+            <div class="timeline-v-connector"></div>
+          </div>
+          <div class="timeline-v-body">
+            <h3>Оставьте заявку</h3>
+            <p class="text-muted">Заполните анкету — займёт одну минуту. Контакты остаются конфиденциальными до NDA.</p>
+          </div>
+        </div>
+        <div class="timeline-v-item">
+          <div class="timeline-v-line">
+            <div class="timeline-v-dot">2</div>
+            <div class="timeline-v-connector"></div>
+          </div>
+          <div class="timeline-v-body">
+            <h3>Получите NDA и датарум</h3>
+            <p class="text-muted">Пришлём соглашение и доступ к полному пакету документов и финмодели.</p>
+          </div>
+        </div>
+        <div class="timeline-v-item">
+          <div class="timeline-v-line">
+            <div class="timeline-v-dot">3</div>
+            <div class="timeline-v-connector"></div>
+          </div>
+          <div class="timeline-v-body">
+            <h3>Встреча с основателем</h3>
+            <p class="text-muted">Личный разговор с командой, ответы на любые вопросы по бизнесу и условиям.</p>
+          </div>
+        </div>
+        <div class="timeline-v-item">
+          <div class="timeline-v-line">
+            <div class="timeline-v-dot">4</div>
+            <div class="timeline-v-connector"></div>
+          </div>
+          <div class="timeline-v-body">
+            <h3>Оформление сделки</h3>
+            <p class="text-muted">Подписание договора, перевод средств через нотариуса или эскроу.</p>
+          </div>
+        </div>
+        <div class="timeline-v-item">
+          <div class="timeline-v-line">
+            <div class="timeline-v-dot">5</div>
+            <div class="timeline-v-connector"></div>
+          </div>
+          <div class="timeline-v-body">
+            <h3>Добро пожаловать в реестр</h3>
+            <p class="text-muted">Вы акционер. Доступ к закрытым отчётам, встречам команды и обновлениям.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="variant-divider">
+  <div class="container">
+    <span class="variant-label">8 · Таймлайн — Вариант C · тёмный · зигзаг</span>
+    <hr>
+  </div>
+</div>
+
+<section class="section section--dark" style="padding-bottom:100px;">
+  <div class="container">
+    <div class="section-intro">
+      <span class="eyebrow">Развитие</span>
+      <h2 style="color:#fff;">Зигзаг-таймлайн</h2>
+    </div>
+    <div class="timeline-zz">
+      <div class="timeline-zz-item">
+        <div class="zz-content zz-left">
+          <h3 style="color:#fff;">Планетарии · 2010</h3>
+          <p>Крупнейшая в России сеть передвижных планетариев — филиальная сеть, заложившая основу будущей франшизы.</p>
+        </div>
+        <div class="zz-mid">
+          <div class="zz-dot">1</div>
+        </div>
+        <div class="zz-empty zz-right"></div>
+      </div>
+      <div class="timeline-zz-item">
+        <div class="zz-empty zz-left"></div>
+        <div class="zz-mid">
+          <div class="zz-dot">2</div>
+        </div>
+        <div class="zz-content zz-right">
+          <h3 style="color:#fff;">VR-образование · 2017</h3>
+          <p>Перенесли модель на новую технологию. 12 апреля запустили франшизу — стали лидером детского VR в стране.</p>
+        </div>
+      </div>
+      <div class="timeline-zz-item">
+        <div class="zz-content zz-left">
+          <h3 style="color:#fff;">AI · Зорг · 2025</h3>
+          <p>На тех же рельсах добавляем «Зорг» и ИИ-обучение. Одна сеть работает на все направления.</p>
+        </div>
+        <div class="zz-mid">
+          <div class="zz-dot">3</div>
+        </div>
+        <div class="zz-empty zz-right"></div>
+      </div>
+      <div class="timeline-zz-item">
+        <div class="zz-empty zz-left"></div>
+        <div class="zz-mid">
+          <div class="zz-dot">4</div>
+        </div>
+        <div class="zz-content zz-right">
+          <h3 style="color:#fff;">IPO · 2030</h3>
+          <p>Целевой выход на Московскую биржу или продажа стратегу. Оба сценария в работе.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

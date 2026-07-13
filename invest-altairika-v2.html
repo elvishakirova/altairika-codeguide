@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Альтаирика — лидер VR-образования для детей. Инвесторам.</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800;900&family=Tiny5&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'AsgardFitX';
+  src: url('Asgard-FitXbold (Altairika).ttf') format('truetype');
+  font-weight: 700; font-display: swap;
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:'Onest',sans-serif; font-size:16px; line-height:1.65; color:#2D1B4E; background:#fff; overflow-x:hidden; }
+img { max-width:100%; display:block; }
+a { text-decoration:none; }
+
+/* TOKENS */
+:root {
+  --bg-dark:#1C0134; --bg-lavender:#F7F5FF; --bg-white:#fff;
+  --gradient:linear-gradient(135deg,#4D00E7 0%,#A478FC 100%);
+  --text-heading:#1A0826; --text-body:#2D1B4E; --text-muted:rgba(45,27,78,.55);
+  --muted-dark:rgba(255,255,255,.65); --eyebrow-light:#7B2DBF; --eyebrow-dark:rgba(255,255,255,.6);
+  --purple:#7B2DBF; --red:#E8253C; --orange:#FFAF00;
+  --border-l:rgba(26,8,38,.12); --border-d:rgba(255,255,255,.12);
+  --shadow:0 4px 32px rgba(90,20,160,.12); --shadow-btn:0 4px 20px rgba(232,37,60,.35);
+}
+
+/* CONTAINER */
+.container { width:100%; padding:0 20px; }
+@media(min-width:1200px){.container{padding:0 80px;}}
+@media(min-width:1680px){.container{padding:0 300px;}}
+
+/* SECTION */
+.section { padding:100px 0; }
+@media(max-width:768px){.section{padding:64px 0;}}
+.section--white    { background:#fff; }
+.section--lavender { background:var(--bg-lavender); }
+.section--dark     { background:var(--bg-dark); }
+.section--gradient { background:var(--gradient); }
+
+/* TYPOGRAPHY */
+h1 { font-family:'AsgardFitX','Onest',sans-serif; font-size:clamp(32px,5vw,80px); font-weight:700; line-height:1; text-transform:uppercase; }
+h2 { font-family:'AsgardFitX','Onest',sans-serif; font-size:clamp(24px,3.5vw,56px); font-weight:700; line-height:1.05; text-transform:uppercase; }
+h3 { font-family:'Onest',sans-serif; font-size:24px; font-weight:700; line-height:1.3; }
+@media(max-width:768px){h3{font-size:18px;}}
+p  { font-size:16px; }
+.eyebrow { font-family:'Tiny5',monospace; font-size:13px; text-transform:uppercase; letter-spacing:.18em; display:inline-block; margin-bottom:12px; }
+.section--white .eyebrow,.section--lavender .eyebrow { color:var(--eyebrow-light); }
+.section--dark .eyebrow,.section--gradient .eyebrow  { color:var(--eyebrow-dark); }
+.section--dark h2,.section--dark h3 { color:#fff; }
+.section--dark p { color:var(--muted-dark); }
+.section--gradient h2,.section--gradient h3 { color:#fff; }
+.section--gradient p { color:rgba(255,255,255,.85); }
+.section-intro { max-width:640px; margin-bottom:56px; }
+.section-intro h2 { margin-top:8px; color:var(--text-heading); }
+.section--dark .section-intro h2,.section--gradient .section-intro h2 { color:#fff; }
+.section-intro p { font-size:18px; color:var(--text-body); margin-top:16px; }
+.section--dark .section-intro p { color:var(--muted-dark); }
+
+/* FADE-UP */
+.fade-up { opacity:0; transform:translateY(28px); transition:opacity .6s ease,transform .6s ease; }
+.fade-up.visible { opacity:1; transform:none; }
+.fade-up:nth-child(2){transition-delay:.08s} .fade-up:nth-child(3){transition-delay:.16s}
+.fade-up:nth-child(4){transition-delay:.24s} .fade-up:nth-child(5){transition-delay:.32s}
+
+/* BUTTONS */
+.btn { display:inline-flex; align-items:center; gap:8px; height:48px; padding:0 32px; border-radius:20px; font-family:'Onest',sans-serif; font-size:15px; font-weight:500; border:none; cursor:pointer; transition:transform .2s,background .2s,border-color .2s,opacity .2s; }
+.btn:hover { transform:translateY(-2px); }
+.btn-primary { background:var(--red); color:#fff; }
+.btn-primary:hover { background:#C91E34; }
+.btn-ghost-light { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.4); }
+.btn-ghost-light:hover { border-color:#fff; }
+.btn-outline { background:transparent; color:var(--text-heading); border:1.5px solid var(--border-l); }
+.btn-outline:hover { border-color:var(--purple); color:var(--purple); }
+.btn-outline-light { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.4); }
+.btn-outline-light:hover { border-color:#fff; }
+
+/* HEADER */
+.site-header { position:fixed; top:16px; left:0; right:0; z-index:900; display:flex; justify-content:center; pointer-events:none; }
+.header-pill {
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:4px;
+  background:rgba(28,1,52,.92); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--border-d); border-radius:100px; padding:0 8px 0 20px; height:56px;
+  width:calc(100% - 40px); pointer-events:all;
+}
+@media(min-width:1200px){.header-pill{width:calc(100% - 160px);}}
+@media(min-width:1680px){.header-pill{width:calc(100% - 600px);}}
+.header-logo img { height:22px; }
+.nav-links { justify-self:center; display:flex; gap:2px; }
+.nav-links a { font-size:13px; color:rgba(255,255,255,.65); padding:7px 12px; border-radius:100px; transition:background .2s,color .2s; }
+.nav-links a:hover { background:rgba(255,255,255,.1); color:#fff; }
+.nav-links a.active { background:var(--purple); color:#fff; }
+.header-actions { justify-self:end; display:flex; gap:8px; align-items:center; }
+.header-actions .btn { height:34px; padding:0 18px; font-size:13px; border-radius:14px; }
+
+/* BURGER */
+.burger-btn { display:none; width:36px; height:36px; border-radius:10px; background:rgba(255,255,255,.1); border:none; cursor:pointer; flex-direction:column; align-items:center; justify-content:center; gap:5px; flex-shrink:0; }
+.burger-btn span { display:block; width:18px; height:2px; background:#fff; border-radius:2px; transition:all .2s; }
+.mob-menu { display:none; position:fixed; inset:0; top:80px; background:rgba(28,1,52,.98); backdrop-filter:blur(20px); z-index:850; padding:24px 20px; flex-direction:column; gap:4px; }
+.mob-menu.open { display:flex; }
+.mob-menu a { font-size:18px; color:rgba(255,255,255,.75); padding:14px 16px; border-radius:16px; transition:background .2s,color .2s; }
+.mob-menu a:hover { background:rgba(255,255,255,.08); color:#fff; }
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .header-pill{grid-template-columns:auto 1fr auto;}
+  .header-pill .header-logo{order:2; justify-self:center;}
+  .burger-btn{display:flex; order:1;}
+  .header-actions .btn-ghost-light{display:none;}
+  .header-actions{order:3;}
+}
+
+/* HERO */
+.hero { min-height:100vh; background:var(--bg-dark); display:flex; align-items:center; position:relative; overflow:hidden; padding:140px 0 80px; }
+.hero-bg { position:absolute; inset:0; background:url('https://invest.altairika.ru/assets/cover-vr-kids.jpg') center 30%/cover no-repeat; opacity:.8; }
+.hero-content { position:relative; z-index:2; max-width:720px; }
+.hero h1 { color:#fff; margin-bottom:24px; }
+.hero-sub { font-size:18px; color:rgba(255,255,255,.75); max-width:520px; margin-bottom:40px; }
+.hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+/* Hero meta — factoids with dividers */
+.hero-meta { display:flex; gap:0; margin-top:80px; flex-wrap:nowrap; }
+.hero-meta-item { flex:1; padding:0 32px; color:rgba(255,255,255,.8); font-size:14px; white-space:normal; position:relative; }
+
+.hero-meta-item::before { content:''; position:absolute; left:0; top:4px; bottom:4px; width:1px; background:rgba(255,255,255,.5); }
+.hero-meta-item strong { display:block; font-family:'AsgardFitX','Onest',sans-serif; font-size:20px; font-weight:700; color:#fff; text-transform:uppercase; line-height:1.1; margin-bottom:4px; }
+@media(max-width:600px){ .hero-meta{flex-wrap:wrap; gap:0;} .hero-meta-item{flex:1 1 120px; padding:16px 20px;} }
+
+/* STATS */
+.stats-grid { display:grid; grid-template-columns:repeat(5,1fr); }
+@media(max-width:900px){.stats-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:500px){.stats-grid{grid-template-columns:repeat(2,1fr);} .stat-cell:last-child:nth-child(odd){grid-column:1/-1;}}
+.stat-cell { padding:28px 24px; border-left:1px solid var(--border-l); }
+.stat-value { font-family:'AsgardFitX','Onest',sans-serif; font-size:36px; font-weight:700; background:var(--gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; text-transform:uppercase; line-height:1; }
+.stat-label { font-size:16px; color:var(--text-body); margin-top:8px; line-height:1.4; }
+
+/* CARDS — universal */
+.card { background:#fff; border-radius:28px; box-shadow:var(--shadow); padding:28px; }
+.section--white .card { box-shadow:none; border:1.5px solid var(--border-l); }
+.card p { font-size:16px; }
+.card--dark { background:rgba(255,255,255,.06); border:1px solid var(--border-d); border-radius:28px; padding:28px; }
+.card--dark p { font-size:16px; color:var(--muted-dark); }
+.card--outline { background:transparent; border:1.5px solid rgba(255,255,255,.35); border-radius:28px; padding:28px; }
+
+/* GRIDS */
+.grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+.grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+@media(max-width:1000px){.grid-4{grid-template-columns:repeat(2,1fr);} .grid-3{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+
+/* ICON WRAP — superellipse */
+.icon-wrap { width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-bottom:16px; }
+.icon-wrap svg { display:block; }
+.icon-wrap { background:var(--gradient); color:#fff; }
+.section--white .icon-wrap { background:#FFAF00; }
+.section--white .card--lavender .icon-wrap { background:var(--gradient); }
+.section--dark .icon-wrap, .card--dark .icon-wrap { background:#43265B; }
+
+/* TIMELINE — horizontal */
+.tl-h { }
+.tl-h-years { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; text-align:center; margin-bottom:8px; }
+.tl-h-years span { font-family:'AsgardFitX','Onest',sans-serif; font-size:18px; font-weight:700; color:var(--purple); text-transform:uppercase; }
+.tl-h-rail { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; position:relative; height:28px; margin-bottom:20px; }
+.tl-h-rail::before { content:''; position:absolute; top:50%; left:0; right:0; height:2px; background:linear-gradient(to right,var(--purple),rgba(164,120,252,.5)); transform:translateY(-50%); z-index:0; }
+.tl-h-rail-item { display:flex; justify-content:center; align-items:center; }
+.tl-h-dot { width:18px; height:18px; border-radius:50%; background:var(--gradient); border:3px solid var(--bg-lavender); z-index:1; position:relative; }
+.tl-h-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.tl-card { background:#fff; border-radius:28px; padding:28px; box-shadow:var(--shadow); }
+.tl-card h3 { margin-bottom:8px; }
+.tl-card p { font-size:16px; color:var(--text-body); }
+@media(max-width:700px){
+  .tl-h { overflow-x:auto; -webkit-overflow-scrolling:touch; padding:20px 4px 24px; margin:0 -4px; }
+  .tl-h-years,.tl-h-rail,.tl-h-cards { grid-template-columns:repeat(3,82vw); width:max-content; min-width:unset; }
+  .tl-h-years { margin-bottom:4px; }
+}
+
+/* REGALIA CARDS — consistent with other cards */
+.regalia-card { background:#fff; border-radius:28px; box-shadow:var(--shadow); padding:28px; display:flex; flex-direction:column; }
+.regalia-card h3 { margin-bottom:6px; }
+.regalia-card p { font-size:16px; color:var(--text-body); flex:1; }
+.regalia-meta { font-size:14px; color:var(--text-muted); margin-top:20px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.regalia-meta a { display:inline-flex; align-items:center; height:36px; padding:0 16px; border:1.5px solid var(--border-l); border-radius:14px; font-size:15px; font-weight:500; color:var(--text-heading); transition:border-color .2s,color .2s; text-decoration:none; }
+.regalia-meta a:hover { border-color:var(--purple); color:var(--purple); }
+.regalia-eyebrow { font-family:'Tiny5',monospace; font-size:13px; letter-spacing:.15em; text-transform:uppercase; color:var(--eyebrow-light); margin-bottom:8px; display:block; }
+
+/* CHARTS */
+.bar-chart { display:flex; align-items:flex-end; gap:10px; height:140px; }
+.bar-wrap { display:flex; flex-direction:column; align-items:center; gap:5px; flex:1; }
+.bar { width:100%; background:rgba(255,255,255,.25); border-radius:8px 8px 0 0; min-height:4px; }
+.bar.highlight { background:var(--orange); }
+.bar-val { font-size:16px; font-weight:600; color:#fff; }
+.bar-year { font-size:14px; color:rgba(255,255,255,.5); }
+.growth-pill { display:inline-flex; align-items:center; background:var(--gradient); border-radius:12px; padding:6px 16px; font-size:16px; font-weight:600; color:#fff; margin-top:16px; }
+
+/* VALUATION TRACK */
+.val-track { margin-top:24px; }
+.val-line { height:3px; background:linear-gradient(to right,rgba(255,255,255,.3),#fff); border-radius:2px; margin:20px 0; }
+.val-points { display:flex; justify-content:space-between; }
+.val-pt { text-align:center; }
+.val-yr { font-size:14px; color:rgba(255,255,255,.45); }
+.val-num { font-size:16px; font-weight:600; color:#fff; }
+
+/* MARKET CARD LINKS */
+.market-card-link { display:inline-flex; align-items:center; height:32px; padding:0 14px; border:1.5px solid var(--border-l); border-radius:14px; font-size:14px; color:var(--text-heading); margin-top:16px; align-self:flex-start; transition:border-color .2s,color .2s; text-decoration:none; }
+.market-card-link:hover { border-color:var(--purple); color:var(--purple); }
+
+/* MARKET TAGS */
+.market-tags { display:flex; flex-wrap:wrap; gap:10px; }
+.market-tag { background:#fff; border:1px solid var(--border-l); border-radius:16px; padding:10px 16px; font-size:16px; color:var(--text-body); transition:border-color .2s; box-shadow:0 2px 8px rgba(90,20,160,.06); }
+.market-tag:hover { border-color:var(--purple); }
+.market-tag strong { color:var(--purple); font-weight:700; }
+
+/* QUOTE CARD */
+.quote-card { background:#fff; border-left:3px solid var(--purple); border-radius:0 28px 28px 0; padding:28px; box-shadow:0 2px 12px rgba(90,20,160,.07); }
+.quote-card p { font-size:16px; font-style:italic; color:var(--text-body); }
+.quote-author { font-size:16px; color:var(--text-muted); margin-top:8px; }
+
+/* NETWORK SPLIT */
+.network-split { display:grid; grid-template-columns:3fr 2fr; gap:20px; align-items:stretch; }
+.network-img-wrap { border-radius:28px; overflow:hidden; position:relative; min-height:340px; }
+.network-img { width:100%; height:100%; object-fit:cover; object-position:center 20%; display:block; }
+.network-stats-bar { position:absolute; bottom:0; left:0; right:0; background:rgba(8,0,18,.62); backdrop-filter:blur(14px); display:flex; }
+.net-stat { flex:1; padding:20px 24px; border-left:1px solid rgba(255,255,255,.12); }
+.net-stat:first-child { border-left:none; }
+.net-val { font-family:'AsgardFitX','Onest',sans-serif; font-size:28px; font-weight:700; color:#fff; text-transform:uppercase; line-height:1; display:block; }
+.net-lbl { font-size:13px; color:rgba(255,255,255,.6); margin-top:4px; display:block; }
+.network-right { display:flex; flex-direction:column; gap:20px; }
+.network-right > p { font-size:16px; color:var(--text-body); line-height:1.6; }
+.network-right .zorg-block { flex:1; }
+@media(max-width:768px){ .network-split { grid-template-columns:1fr; } .network-img-wrap { min-height:240px; } }
+/* NET FACTS — vertical line list */
+.net-facts { display:flex; flex-direction:column; gap:16px; margin-top:20px; }
+.net-fact { border-left:2px solid rgba(255,255,255,.3); padding:4px 0 4px 16px; }
+.net-fact-val { display:block; font-family:'AsgardFitX','Onest',sans-serif; font-size:36px; font-weight:700; color:#fff; text-transform:uppercase; line-height:1; }
+.net-fact-lbl { display:block; font-size:15px; color:rgba(255,255,255,.6); margin-top:6px; }
+
+/* ZORG BLOCK — gradient accent */
+.zorg-block { background:var(--gradient); border-radius:28px; padding:28px; position:relative; overflow:hidden; }
+.zorg-block::before { content:''; position:absolute; inset:0; background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+.zorg-eyebrow { font-family:'Tiny5',monospace; font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.7); display:block; margin-bottom:12px; }
+.zorg-block h3 { color:#fff; margin-bottom:20px; }
+.zorg-metric { display:flex; align-items:baseline; gap:12px; margin-bottom:14px; }
+.zorg-val { font-family:'AsgardFitX','Onest',sans-serif; font-size:32px; font-weight:700; color:#fff; text-transform:uppercase; }
+.zorg-lbl { font-size:16px; color:rgba(255,255,255,.75); }
+
+/* SHAREHOLDERS — no card wrapper */
+.sh-chips { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:40px; }
+.sh-chip { background:#fff; border:1px solid var(--border-l); border-radius:16px; padding:12px 20px; box-shadow:0 2px 8px rgba(90,20,160,.07); display:flex; gap:8px; }
+.sh-chip-val { font-size:28px; font-weight:900; color:var(--purple); display:block; line-height:1; }
+.sh-chip-lbl { font-size:16px; color:var(--text-body); margin-top:2px; display:block; }
+.sh-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:30px 20px; }
+@media(max-width:1100px){.sh-grid{grid-template-columns:repeat(4,1fr);}}
+@media(max-width:800px) {.sh-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:500px) {.sh-grid{grid-template-columns:repeat(2,1fr);}}
+/* Speaker — photo + text, no card box */
+.sh-person {}
+.sh-avatar { width:100%; aspect-ratio:1; object-fit:cover; object-position:top; border-radius:24px; margin-bottom:12px; }
+.sh-name { color:var(--text-heading); line-height:1.25; margin-bottom:8px; }
+.sh-role { font-size:16px; color:var(--text-body); line-height:1.4; }
+
+/* SMART TAGS */
+.smart-tag { background:var(--bg-white); border:1.5px solid var(--border-l); border-radius:28px; padding:28px; display:flex; flex-direction:column; }
+.smart-tag strong { display:block; font-family:'Onest',sans-serif; font-size:24px; font-weight:700; line-height:1.3; color:var(--text-heading); margin-bottom:8px; }
+@media(max-width:768px){ .smart-tag strong { font-size:18px; } }
+.smart-tag span { font-size:16px; color:var(--text-body); }
+
+/* MIK BLOCK — gradient accent */
+.mik-block { background:var(--gradient); border-radius:28px; padding:28px; display:flex; align-items:center; gap:20px; margin-top:40px; }
+@media(max-width:600px){.mik-block{flex-direction:column;align-items:flex-start;}}
+.mik-badge { font-family:'AsgardFitX','Onest',sans-serif; font-size:44px; font-weight:700; color:#fff; text-transform:uppercase; flex-shrink:0; line-height:1; }
+.mik-text { font-size:16px; color:rgba(255,255,255,.85); }
+.mik-text strong { display:block; color:#fff; margin-bottom:4px; font-size:16px; }
+
+/* DATAROOM CARDS */
+.dataroom-card { background:rgba(255,255,255,.06); border:1px solid var(--border-d); border-radius:28px; padding:28px; position:relative; display:flex; flex-direction:column; }
+.dataroom-card h3 { color:#fff; margin-bottom:8px; }
+.dataroom-card p { font-size:16px; color:var(--muted-dark); flex:1; }
+.dataroom-card .doc-btn, .dataroom-card>div:last-child { margin-top:20px; }
+/* Card top row — icon left, optional tag right */
+.card-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px; }
+.card-top .icon-wrap { margin-bottom:0; }
+.nda-label { background:rgba(255,175,0,.18); color:var(--orange); font-size:13px; font-weight:600; padding:3px 10px; border-radius:8px; letter-spacing:.05em; flex-shrink:0; align-self:flex-start; }
+.doc-btn { display:inline-flex; align-items:center; gap:6px; padding:0 16px; height:36px; border:1.5px solid var(--border-d); border-radius:14px; font-size:15px; font-weight:500; color:rgba(255,255,255,.8); cursor:pointer; background:transparent; font-family:'Onest',sans-serif; transition:background .2s,border-color .2s; align-self:flex-start; }
+.doc-btn:hover { background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.35); }
+
+/* APPLY SECTION — 2-col */
+.apply-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:stretch; }
+@media(max-width:900px){ .apply-grid{grid-template-columns:1fr;} }
+.apply-info { border:1.5px solid rgba(255,255,255,.35); border-radius:28px; padding:28px; display:flex; flex-direction:column; }
+.apply-info h2 { color:#fff; margin-bottom:16px; }
+.apply-info p { font-size:16px; color:rgba(255,255,255,.8); margin-bottom:28px; }
+.apply-perks { list-style:none; display:flex; flex-direction:column; gap:12px; }
+.apply-perks li { font-size:16px; color:rgba(255,255,255,.85); display:flex; align-items:flex-start; gap:12px; }
+.apply-perks li svg { flex-shrink:0; width:20px; height:20px; color:rgba(255,255,255,.65); margin-top:2px; }
+.apply-form-card { background:#fff; border-radius:28px; padding:28px; }
+.apply-form-card h3 { color:var(--text-heading); margin-bottom:6px; }
+.apply-form-card .apply-form-sub { font-size:16px; color:var(--text-body); margin-bottom:24px; }
+.apply-disclaimer { font-size:13px; color:rgba(255,255,255,.4); margin-top:20px; text-align:center; }
+
+/* PRESS */
+.press-list { border-radius:24px; overflow:hidden; background:var(--border-l); display:flex; flex-direction:column; gap:1px; }
+.press-item { background:#fff; padding:20px 28px; display:grid; grid-template-columns:110px 1fr auto; gap:16px; align-items:center; transition:background .2s; }
+.press-item:hover { background:#fafafa; }
+.press-source { font-size:16px; font-weight:700; color:var(--purple); }
+.press-headline { font-size:16px; color:var(--text-heading); line-height:1.4; }
+.press-date { font-size:16px; color:var(--text-muted); white-space:nowrap; }
+@media(max-width:600px){.press-item{grid-template-columns:1fr;} .press-date{display:none;}}
+
+/* FOOTER */
+.footer { background:var(--bg-dark); padding:80px 0 40px; border-top:1px solid var(--border-d); }
+.footer-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:40px; margin-bottom:60px; }
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr;}}
+.footer-logo { height:26px; margin-bottom:20px; }
+.footer-desc { font-size:14px; color:var(--muted-dark); line-height:1.7; }
+.footer-col-title { font-family:'Tiny5',monospace; font-size:13px; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.35); margin-bottom:16px; }
+.footer-links { display:flex; flex-direction:column; gap:10px; }
+.footer-links a,.footer-links span { font-size:14px; color:rgba(255,255,255,.55); transition:color .2s; }
+.footer-links a:hover { color:#fff; }
+.footer-bottom { padding-top:32px; border-top:1px solid var(--border-d); font-size:14px; color:rgba(255,255,255,.35); line-height:1.7; }
+
+/* MODAL */
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(28,1,52,.8); backdrop-filter:blur(8px); z-index:1000; align-items:center; justify-content:center; padding:20px; }
+.modal-overlay.open { display:flex; }
+.modal { background:#fff; border-radius:28px; padding:32px; width:100%; max-width:500px; max-height:90vh; overflow-y:auto; position:relative; }
+.modal-close { position:absolute; top:20px; right:20px; width:36px; height:36px; border-radius:50%; background:var(--bg-lavender); border:none; cursor:pointer; font-size:16px; color:var(--text-heading); display:flex; align-items:center; justify-content:center; transition:background .2s; }
+.modal-close:hover { background:#e0d9f7; }
+.modal h3 { color:var(--text-heading); margin-bottom:6px; }
+.modal-sub { font-size:16px; color:var(--text-muted); margin-bottom:24px; }
+.modal-step { display:none; } .modal-step.active { display:block; }
+.field-group { margin-bottom:16px; }
+.field-group label { display:block; font-size:16px; font-weight:600; color:var(--text-heading); margin-bottom:6px; }
+.field { width:100%; height:48px; padding:0 16px; border:1.5px solid var(--border-l); border-radius:14px; font-family:'Onest',sans-serif; font-size:15px; color:var(--text-heading); outline:none; transition:border-color .2s; }
+.field:focus { border-color:var(--purple); }
+textarea.field { height:80px; padding:12px 16px; resize:none; }
+select.field { cursor:pointer; }
+.toggle-group { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.toggle-btn input { display:none; }
+.toggle-btn span { display:inline-flex; align-items:center; height:38px; padding:0 16px; border:1.5px solid var(--border-l); border-radius:20px; font-size:16px; font-weight:500; cursor:pointer; transition:all .2s; font-family:'Onest',sans-serif; color:var(--text-body); }
+.toggle-btn input:checked+span { background:var(--bg-dark); color:#fff; border-color:var(--bg-dark); }
+.form-check { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--text-body); margin-bottom:20px; }
+.form-check a { color:var(--purple); }
+.form-check input[type="checkbox"] { width:20px; height:20px; border-radius:6px; flex-shrink:0; cursor:pointer; accent-color:var(--purple); }
+.modal-success { text-align:center; padding:20px 0; }
+
+/* COOKIE — left-anchored */
+.cookie { position:fixed; bottom:30px; left:30px; background:#fff; border:1px solid var(--border-l); border-radius:20px; padding:16px 20px; display:flex; align-items:flex-start; gap:16px; z-index:800; font-size:14px; color:var(--text-body); flex-wrap:wrap; max-width:440px; box-shadow:0 8px 32px rgba(0,0,0,.15); }
+.cookie a { color:var(--purple); }
+.cookie .btn { height:36px; padding:0 18px; font-size:14px; border-radius:12px; flex-shrink:0; }
+@media(max-width:768px){.cookie{left:20px; bottom:20px; max-width:calc(100% - 40px);}}
+
+/* BACK TO TOP */
+.back-to-top { position:fixed; bottom:30px; right:30px; width:48px; height:48px; border-radius:50%; background:rgba(28,1,52,.92); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,.15); cursor:pointer; display:flex; align-items:center; justify-content:center; z-index:799; font-size:18px; color:rgba(255,255,255,.8); opacity:0; transition:opacity .3s,transform .3s; pointer-events:none; transform:translateY(10px); }
+.back-to-top.visible { opacity:1; pointer-events:all; transform:none; }
+@media(max-width:768px){.back-to-top{bottom:80px;right:20px;}}
+/* section CTA row */
+.section-cta { margin-top:40px; display:flex; gap:12px; flex-wrap:wrap; }
+</style>
+
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <nav class="header-pill">
+    <button class="burger-btn" onclick="toggleMobMenu()" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="header-logo">
+      <a href="#top"><svg height="22" style="display:block" viewBox="0 0 251 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M23.6056 13.6049C21.9143 13.664 20.3124 14.3638 19.1372 15.557C17.962 16.7502 17.3052 18.3438 17.3052 20.002C17.3052 21.6602 17.962 23.2537 19.1372 24.4469C20.3124 25.6401 21.9143 26.34 23.6056 26.399C20.7285 26.3918 17.8819 25.8224 15.2322 24.7239C12.5826 23.6255 10.1832 22.0202 8.17459 20.002C10.1835 17.9829 12.5835 16.3769 15.2339 15.2781C17.8843 14.1793 20.7318 13.6098 23.6097 13.6029V7.20581C18.8953 7.22837 14.2623 8.41189 10.1367 10.6475C6.01111 12.8832 2.52538 16.0992 0 19.9999C2.52566 23.9004 6.01145 27.1162 10.137 29.3518C14.2625 31.5874 18.8953 32.7711 23.6097 32.794V26.4031C25.292 26.3311 26.881 25.6257 28.0454 24.4339C29.2099 23.2421 29.8598 21.6559 29.8598 20.006C29.8598 18.3562 29.2099 16.7699 28.0454 15.5781C26.881 14.3863 25.292 13.6809 23.6097 13.609" fill="#FFA502"/>
+<path d="M217.413 28.2543L219.363 26.3402L224.659 32.7407H232.67L224.17 22.3116L232.011 14.5054H224.172L217.413 20.8654V13.623H210.792V32.7306H217.413V28.2543Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M144.549 32.7617H137.963V30.9697C137.261 31.5993 136.436 32.0833 135.538 32.3926C134.64 32.7019 133.687 32.83 132.737 32.7695C131.106 32.7892 129.499 32.3889 128.076 31.6074C126.672 30.8288 125.518 29.6786 124.748 28.2891C123.927 26.7561 123.526 25.04 123.585 23.3096C123.524 21.5142 123.923 19.7322 124.746 18.127C125.518 16.7472 126.672 15.6086 128.074 14.8418C129.5 14.0717 131.107 13.6773 132.735 13.6973C133.707 13.6813 134.672 13.8594 135.572 14.2207C136.471 14.5821 137.286 15.1197 137.967 15.7998V13.6973L144.549 13.6875V32.7617ZM134.127 18.8408C133.066 18.8409 132.046 19.2459 131.284 19.9697C130.499 20.9084 130.101 22.1014 130.169 23.3135C130.099 24.4713 130.497 25.6099 131.278 26.4814C132.035 27.2154 133.056 27.627 134.121 27.627C135.185 27.6269 136.207 27.2154 136.963 26.4814L136.969 26.4697C137.748 25.5972 138.146 24.4592 138.077 23.3018C138.142 22.0949 137.747 20.9072 136.969 19.9697C136.207 19.246 135.188 18.8408 134.127 18.8408Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M250.98 32.7295H244.394V30.9375C243.692 31.567 242.866 32.0511 241.968 32.3604C241.07 32.6696 240.117 32.7977 239.168 32.7373C237.537 32.757 235.929 32.3566 234.506 31.5752C233.102 30.7966 231.949 29.6464 231.178 28.2568C230.357 26.7239 229.956 25.0078 230.015 23.2773C229.955 21.482 230.354 19.7 231.176 18.0947C231.949 16.715 233.102 15.5764 234.505 14.8096C235.931 14.0395 237.537 13.6451 239.166 13.665C240.138 13.649 241.103 13.8271 242.003 14.1885C242.902 14.5499 243.717 15.0875 244.398 15.7676V13.665L250.98 13.6553V32.7295ZM240.557 18.8086C239.496 18.8087 238.477 19.2137 237.714 19.9375C236.929 20.8762 236.532 22.0692 236.599 23.2812C236.529 24.4391 236.928 25.5777 237.709 26.4492C238.465 27.1832 239.487 27.5947 240.551 27.5947C241.616 27.5947 242.637 27.1832 243.394 26.4492L243.4 26.4375C244.179 25.565 244.577 24.4269 244.507 23.2695C244.573 22.0627 244.178 20.875 243.4 19.9375C242.638 19.2138 241.618 18.8086 240.557 18.8086Z" fill="white"/>
+<path d="M57.9609 8.01953L68.2578 32.7598H61.0615L58.9453 27.6719H49.7783L47.6611 32.7656H40.4668L50.7559 8.01953L51.0596 7.28906H57.6543L57.9609 8.01953ZM51.9229 22.5264L56.8096 22.5283L54.3721 16.666L51.9229 22.5264Z" fill="white"/>
+<path d="M179.421 32.5354C177.83 32.5354 176.47 32.1919 175.34 31.505C174.211 30.7952 173.346 29.7419 172.747 28.3451C172.171 26.9254 171.882 25.1165 171.882 22.9183C171.882 20.6972 172.159 18.8883 172.712 17.4916C173.266 16.0719 174.096 15.0186 175.202 14.3317C176.332 13.6447 177.738 13.3013 179.421 13.3013C181.127 13.3013 182.672 13.702 184.055 14.5034C185.461 15.2819 186.568 16.3925 187.375 17.835C188.205 19.2547 188.619 20.9491 188.619 22.9183C188.619 24.8875 188.205 26.5934 187.375 28.036C186.568 29.4785 185.461 30.5891 184.055 31.3676C182.672 32.1461 181.127 32.5354 179.421 32.5354ZM167.629 38.8895V13.6104H173.888V16.7703L173.853 22.9183L174.199 29.1007V38.8895H167.629ZM178.038 27.349C178.775 27.349 179.432 27.1773 180.009 26.8338C180.608 26.4904 181.081 25.9866 181.427 25.3226C181.796 24.6586 181.98 23.8571 181.98 22.9183C181.98 21.9795 181.796 21.1781 181.427 20.5141C181.081 19.85 180.608 19.3463 180.009 19.0028C179.432 18.6593 178.775 18.4876 178.038 18.4876C177.3 18.4876 176.631 18.6593 176.032 19.0028C175.456 19.3463 174.983 19.85 174.614 20.5141C174.268 21.1781 174.096 21.9795 174.096 22.9183C174.096 23.8571 174.268 24.6586 174.614 25.3226C174.983 25.9866 175.456 26.4904 176.032 26.8338C176.631 27.1773 177.3 27.349 178.038 27.349Z" fill="white"/>
+<path d="M146.638 32.7407V13.623H153.148V25.0969L159.532 13.623H165.559V32.7407H159.015V22.9974L152.7 32.7407H146.638Z" fill="white"/>
+<path d="M189.802 32.7407V13.623H196.312V25.0969L202.696 13.623H208.723V32.7407H202.179V22.9974L195.864 32.7407H189.802Z" fill="white"/>
+<path d="M110.864 32.7535V17.4139L112.283 18.8498H104.805V13.6875H123.431V18.8498H115.953L117.407 17.4139V32.7535H110.864Z" fill="white"/>
+<path d="M100.123 19.9782C102.6 20.001 104.493 20.548 105.8 21.6191C107.108 22.6903 107.761 24.2172 107.761 26.2C107.761 28.2512 107.004 29.8693 105.49 31.0544C103.999 32.2167 101.935 32.7865 99.2968 32.7637H90.6143L90.623 13.623H97.1264L97.1176 19.9782H100.123ZM98.6431 28.3196C99.423 28.3196 100.031 28.1372 100.467 27.7726C100.903 27.4079 101.121 26.8496 101.121 26.0975C101.121 25.3226 100.903 24.7756 100.467 24.4565C100.054 24.1375 99.4459 23.9665 98.6431 23.9438H97.1176V28.2854L98.6431 28.3196Z" fill="white"/>
+<path d="M68.8848 32.7873L69.163 27.4482C69.3253 27.4712 69.476 27.4941 69.6151 27.5171C69.7542 27.5171 69.8817 27.5171 69.9976 27.5171C70.5772 27.5171 71.0293 27.3793 71.3539 27.1037C71.7016 26.8052 71.9567 26.4033 72.119 25.8981C72.3044 25.3929 72.4319 24.8073 72.5015 24.1414C72.5942 23.4524 72.6522 22.7061 72.6754 21.9023L72.9493 13.623H88.5406L88.545 32.7873H81.9375L81.9331 17.3432L83.3937 18.8244H77.2963L78.6873 17.2743L78.483 22.1779C78.4135 23.8543 78.2628 25.3814 78.0309 26.7593C77.8223 28.1142 77.4861 29.2738 77.0224 30.2383C76.5587 31.2028 75.9212 31.9492 75.1097 32.4773C74.3215 32.9825 73.3129 33.2352 72.0842 33.2352C71.6437 33.2352 71.1452 33.1892 70.5888 33.0974C70.0556 33.0285 69.4876 32.9251 68.8848 32.7873Z" fill="white"/>
+</svg></a>
+    </div>
+    <div class="nav-links">
+      <a href="#traction">Трекшен</a>
+      <a href="#thesis">Бизнес</a>
+      <a href="#regalia">Регалии</a>
+      <a href="#market">Рынок</a>
+      <a href="#finmodel">Финмодель</a>
+      <a href="#round">Инвесторам</a>
+      <a href="#docs">Датарум</a>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-ghost-light" onclick="openModal('login')">Войти</button>
+      <button class="btn btn-primary" onclick="openModal('apply')">Стать акционером</button>
+    </div>
+  </nav>
+</header>
+<!-- MOBILE MENU -->
+<nav class="mob-menu" id="mobMenu">
+  <a href="#traction" onclick="closeMobMenu()">Трекшен</a>
+  <a href="#thesis" onclick="closeMobMenu()">Бизнес</a>
+  <a href="#regalia" onclick="closeMobMenu()">Регалии</a>
+  <a href="#market" onclick="closeMobMenu()">Рынок</a>
+  <a href="#finmodel" onclick="closeMobMenu()">Финмодель</a>
+  <a href="#round" onclick="closeMobMenu()">Инвесторам</a>
+  <a href="#docs" onclick="closeMobMenu()">Датарум</a>
+  <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;padding:0 8px">
+    <button class="btn btn-outline-light" style="width:100%;justify-content:center" onclick="closeMobMenu();openModal('login')">Вход для акционеров</button>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="closeMobMenu();openModal('apply')">Стать акционером</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="section--dark hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="fade-up">Лидер VR-образования<br>для детей</h1>
+      <p class="hero-sub fade-up">Открыты к сотрудничеству со смарт-инвесторами. Расширяем ядро бизнеса и AI-направление.</p>
+      <div class="hero-actions fade-up">
+        <button class="btn btn-primary" onclick="openModal('apply')">Стать акционером →</button>
+        <button class="btn btn-ghost-light" onclick="openModal('login')">Вход для акционеров</button>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-meta-item fade-up">
+          <strong>×7,6</strong>Рост выручки<br>за 4 года
+        </div>
+        <div class="hero-meta-item fade-up">
+          <strong>IPO · стратег</strong>Стратегический<br>план выхода
+        </div>
+        <div class="hero-meta-item fade-up">
+          <strong>Финалист</strong>конкурса<br>СБЕР500 2026
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACTION — white -->
+<section class="section section--white" id="traction">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">Трекшен</span>
+      <h2>Создатель и лидер ниши</h2>
+      <p>Крупнейшая сеть дистрибуции. Каждый месяц через сеансы проходит более 100 000 детей по всей стране.</p>
+    </div>
+    <div class="stats-grid fade-up">
+      <div class="stat-cell"><div class="stat-value">74</div><div class="stat-label">Партнёра управляют 128 франшизами</div></div>
+      <div class="stat-cell"><div class="stat-value">52</div><div class="stat-label">Региона присутствия по России</div></div>
+      <div class="stat-cell"><div class="stat-value">1,3 млн</div><div class="stat-label">Детей в год проходят через сеансы</div></div>
+      <div class="stat-cell"><div class="stat-value">×3,9</div><div class="stat-label">Рост выручки управляющей компании</div></div>
+      <div class="stat-cell"><div class="stat-value">16 лет</div><div class="stat-label">На рынке детского допобразования</div></div>
+    </div>
+    <div class="section-cta fade-up">
+      <button class="btn btn-primary" onclick="openModal('apply')">Стать акционером →</button>
+      <a href="#thesis" class="btn btn-outline">О бизнесе</a>
+    </div>
+  </div>
+</section>
+
+<!-- EVOLUTION — lavender -->
+<section class="section section--lavender" id="evolution">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">История</span>
+      <h2>Эволюция продукта</h2>
+      <p>16 лет в детском допобразовании. Продукт развивается и дополняется, а сеть дистрибуции остаётся и растёт.</p>
+    </div>
+    <div class="tl-h">
+      <div class="tl-h-years fade-up">
+        <span>2010</span>
+        <span>2017</span>
+        <span>2025+</span>
+      </div>
+      <div class="tl-h-rail fade-up">
+        <div class="tl-h-rail-item"><div class="tl-h-dot"></div></div>
+        <div class="tl-h-rail-item"><div class="tl-h-dot"></div></div>
+        <div class="tl-h-rail-item"><div class="tl-h-dot"></div></div>
+      </div>
+      <div class="tl-h-cards">
+        <div class="tl-card fade-up">
+          <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7 1H17V3H13V5H11V3H7V1Z" fill="currentColor"/>
+<path d="M5 5H7V3H5V5Z" fill="currentColor"/>
+<path d="M3 7H5V5H3V7Z" fill="currentColor"/>
+<path d="M9 17H11V19H9V17Z" fill="currentColor"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9 7H7V11H3V7H1V17H3V19H5V21H7V23H17V21H19V19H21V17H23V7H21V5H19V3H17V5H19V7H21V11H17V7H15V5H13V7H15V11H9V7ZM15 17H17V13H21V17H19V19H17V21H13V19H15V17ZM9 17H7V13H3V17H5V19H7V21H11V19H13V17H15V13H9V17Z" fill="currentColor"/>
+<path d="M9 7H11V5H9V7Z" fill="currentColor"/>
+</svg></div>
+          <h3>Планетарии</h3>
+          <p>Крупнейшая в России сеть передвижных планетариев — филиальная сеть, заложившая основу будущей франшизы. Более 30 регионов покрытия за первые 5 лет.</p>
+        </div>
+        <div class="tl-card fade-up">
+          <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 11V17H17V11H15Z" fill="currentColor"/>
+<path d="M9 13V11H11V13H9Z" fill="currentColor"/>
+<path d="M9 13H7V15H9V17H11V15H13V13H11V15H9V13Z" fill="currentColor"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M13 2V4H15V6H3L3 22H21V6H17V4H15V2H13ZM19 8V20H5L5 8H19Z" fill="currentColor"/>
+</svg></div>
+          <h3>VR-образование</h3>
+          <p>12 апреля 2017 запустили франшизу и стали лидером детского VR-образования в стране. Накопленный опыт сети планетариев дал старт с ходу. 128 точек за 7 лет.</p>
+        </div>
+        <div class="tl-card fade-up">
+          <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 11L13 11L13 9L15 9V11Z" fill="currentColor"/>
+<path d="M13 9L11 9L11 3L13 3L13 9Z" fill="currentColor"/>
+<path d="M11 11L9 11L9 9L11 9L11 11Z" fill="currentColor"/>
+<path d="M9 13L3 13L3 11L9 11L9 13Z" fill="currentColor"/>
+<path d="M11 15L9 15L9 13H11L11 15Z" fill="currentColor"/>
+<path d="M13 21L11 21L11 15H13L13 21Z" fill="currentColor"/>
+<path d="M15 15H13L13 13L15 13V15Z" fill="currentColor"/>
+<path d="M21 13H15V11L21 11V13Z" fill="currentColor"/>
+</svg></div>
+          <h3>AI · «Зорг»</h3>
+          <p>На тех же рельсах добавляем ИИ-компаньона «Зорг» и курсы по ИИ. Продукт не меняется, а дополняется — одна сеть работает на все направления при CAC = 0.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THESIS — white -->
+<section class="section section--white" id="thesis">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">О бизнесе</span>
+      <h2>Бизнес актуален</h2>
+      <p>Прибыльная компания на контрцикличном рынке. Четыре причины, почему бизнес силён именно сейчас.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 9L13 5L15 5V7L17 7L17 9H19V11L15 11L15 13L19 13V15H21L21 9H19V5L15 5V3L9 3V5L5 5V9H3L3 15H5L5 19H9V21L15 21V19H19L19 15L17 15L17 17H15L15 19H13L13 15H11L11 19H9L9 17H7V15L5 15L5 13L9 13V11L5 11L5 9L7 9V7L9 7V5L11 5L11 9H13Z" fill="currentColor"/>
+</svg></div>
+        <p style="font-family:'Tiny5',monospace;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--eyebrow-light);margin-bottom:8px">01 / Позиция</p>
+        <h3>Лидер ниши</h3>
+        <p style="margin-top:10px;color:var(--text-body)"><strong>Крупнейшая в РФ библиотека VR-контента</strong> и самая широкая партнёрская сеть. За 16 лет выстроена платформа управления: ПО в реестре Минцифры, CRM, поддержка 15×7, стандарты, маркетинг.</p>
+      </div>
+      <div class="card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 8L16 10L14 10L14 8L16 8ZM14 10L14 12L12 12L12 10L14 10ZM12 12L12 14L10 14L10 12L12 12ZM10 10L10 12L8 12L8 10L10 10Z" fill="currentColor"/>
+<path d="M15 22H9V20H15V22ZM9 20H7V18H9V20ZM17 20H15V18H17V20ZM7 18H5V16H7V18ZM19 18H17V16H19V18ZM17 4H7V6H5V16H3V4H7V2H17V4ZM21 16H19V6H17V4H21V16Z" fill="currentColor"/>
+</svg></div>
+        <p style="font-family:'Tiny5',monospace;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--eyebrow-light);margin-bottom:8px">02 / Устойчивость</p>
+        <h3>Растём в кризис</h3>
+        <p style="margin-top:10px;color:var(--text-body)">Детское образование — <strong>«тихая гавань»:</strong> на нём экономят в последнюю очередь. Живой сеанс <strong>устойчив к замене ИИ</strong> и ловит тренд на уход детей от экранов.</p>
+      </div>
+      <div class="card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 3H11V1H13V3Z" fill="currentColor"/>
+<path d="M15 7H13V3H15V7Z" fill="currentColor"/>
+<path d="M17 11H15V7H17V11Z" fill="currentColor"/>
+<path d="M19 13H17V11H19V13Z" fill="currentColor"/>
+<path d="M21 15H19V13H21V15Z" fill="currentColor"/>
+<path d="M21 17V15H23V17H21Z" fill="currentColor"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M17 19H21V17H17V15H13V17H11V15H7V17H3V15H5V13H7V11H9V7H11V3H9V7H7V11H5V13H3V15H1V17H3V19H7V21H11V19H13V21H17V19ZM17 19V17H13V19H17ZM11 19V17H7V19H11Z" fill="currentColor"/>
+<path d="M13 13H11V9H13V13Z" fill="currentColor"/>
+</svg></div>
+        <p style="font-family:'Tiny5',monospace;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--eyebrow-light);margin-bottom:8px">03 / Потенциал</p>
+        <h3>Ядро + AI</h3>
+        <p style="margin-top:10px;color:var(--text-body)">Прибыльная франшиза даёт кэш сегодня, AI на той же сети — рост завтра при <strong>CAC = 0</strong>. «Зорг» и курсы по ИИ масштабируются через готовый канал к 1,3 млн детей.</p>
+      </div>
+      <div class="card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 3L13 3V1L11 1L11 3Z" fill="currentColor"/>
+<path d="M13 5L15 5V3L13 3V5Z" fill="currentColor"/>
+<path d="M9 5L11 5L11 3L9 3L9 5Z" fill="currentColor"/>
+<path d="M7 9H9L9 5L7 5L7 9Z" fill="currentColor"/>
+<path d="M15 9L17 9L17 5L15 5V9Z" fill="currentColor"/>
+<path d="M21 11L23 11V9L21 9V11Z" fill="currentColor"/>
+<path d="M19 13L21 13V11H19V13Z" fill="currentColor"/>
+<path d="M15 9H23V7L15 7L15 9Z" fill="currentColor"/>
+<path d="M17 15L19 15V13H17V15Z" fill="currentColor"/>
+<path d="M19 21H21L21 15L19 15V21Z" fill="currentColor"/>
+<path d="M15 21H17V19H15L15 21Z" fill="currentColor"/>
+<path d="M13 19H15L15 17H13L13 19Z" fill="currentColor"/>
+<path d="M11 17H13L13 15H11L11 17Z" fill="currentColor"/>
+<path d="M9 19H11V17H9L9 19Z" fill="currentColor"/>
+<path d="M7 21H9L9 19H7L7 21Z" fill="currentColor"/>
+<path d="M3 21H5L5 17H3L3 21Z" fill="currentColor"/>
+<path d="M3 17H5V15H3L3 17Z" fill="currentColor"/>
+<path d="M5 15L7 15L7 13H5L5 15Z" fill="currentColor"/>
+<path d="M3 13H5L5 11H3L3 13Z" fill="currentColor"/>
+<path d="M1 11H3L3 9L1 9L1 11Z" fill="currentColor"/>
+<path d="M1 9L9 9L9 7L1 7L1 9Z" fill="currentColor"/>
+<path d="M17 21H19V19H17V21Z" fill="currentColor"/>
+<path d="M5 21H7L7 19H5L5 21Z" fill="currentColor"/>
+</svg></div>
+        <p style="font-family:'Tiny5',monospace;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--eyebrow-light);margin-bottom:8px">04 / Горизонт</p>
+        <h3>Путь к IPO</h3>
+        <p style="margin-top:10px;color:var(--text-body)">Статусы Сколково, МТК, МИК, структурированная ИС, профильный IPO-адвайзер. Два сценария выхода — <strong>IPO на Мосбирже</strong> или продажа стратегу.</p>
+      </div>
+    </div>
+    <div class="section-cta fade-up">
+      <button class="btn btn-primary" onclick="openModal('apply')">Получить датарум →</button>
+    </div>
+  </div>
+</section>
+
+<!-- REGALIA — lavender -->
+<section class="section section--lavender" id="regalia">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">Регалии и признание</span>
+      <h2>Нас уже проверили</h2>
+      <p>Институты развития, акселераторы и отраслевые рейтинги — независимая валидация бизнеса и команды.</p>
+    </div>
+    <div class="grid-3">
+      <div class="regalia-card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 3L13 3V1L11 1L11 3Z" fill="currentColor"/>
+<path d="M13 5L15 5V3L13 3V5Z" fill="currentColor"/>
+<path d="M9 5L11 5L11 3L9 3L9 5Z" fill="currentColor"/>
+<path d="M7 9H9L9 5L7 5L7 9Z" fill="currentColor"/>
+<path d="M15 9L17 9L17 5L15 5V9Z" fill="currentColor"/>
+<path d="M21 11L23 11V9L21 9V11Z" fill="currentColor"/>
+<path d="M19 13L21 13V11H19V13Z" fill="currentColor"/>
+<path d="M15 9H23V7L15 7L15 9Z" fill="currentColor"/>
+<path d="M17 15L19 15V13H17V15Z" fill="currentColor"/>
+<path d="M19 21H21L21 15L19 15V21Z" fill="currentColor"/>
+<path d="M15 21H17V19H15L15 21Z" fill="currentColor"/>
+<path d="M13 19H15L15 17H13L13 19Z" fill="currentColor"/>
+<path d="M11 17H13L13 15H11L11 17Z" fill="currentColor"/>
+<path d="M9 19H11V17H9L9 19Z" fill="currentColor"/>
+<path d="M7 21H9L9 19H7L7 21Z" fill="currentColor"/>
+<path d="M3 21H5L5 17H3L3 21Z" fill="currentColor"/>
+<path d="M3 17H5V15H3L3 17Z" fill="currentColor"/>
+<path d="M5 15L7 15L7 13H5L5 15Z" fill="currentColor"/>
+<path d="M3 13H5L5 11H3L3 13Z" fill="currentColor"/>
+<path d="M1 11H3L3 9L1 9L1 11Z" fill="currentColor"/>
+<path d="M1 9L9 9L9 7L1 7L1 9Z" fill="currentColor"/>
+<path d="M17 21H19V19H17V21Z" fill="currentColor"/>
+<path d="M5 21H7L7 19H5L5 21Z" fill="currentColor"/>
+</svg></div>
+        <span class="regalia-eyebrow">Акселератор · 2026</span>
+        <h3>Сбер500 — Финалист</h3>
+        <p>Финалист акселератора Сбера / GigaChat</p>
+        <div class="regalia-meta"><a href="https://special.kommersant.ru/sber500-gigachat/" target="_blank">Коммерсантъ →</a><span>Демо-день 07.07.2026</span></div>
+      </div>
+      <div class="regalia-card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 3H11V1H13V3Z" fill="currentColor"/>
+<path d="M15 7H13V3H15V7Z" fill="currentColor"/>
+<path d="M17 11H15V7H17V11Z" fill="currentColor"/>
+<path d="M19 13H17V11H19V13Z" fill="currentColor"/>
+<path d="M21 15H19V13H21V15Z" fill="currentColor"/>
+<path d="M21 17V15H23V17H21Z" fill="currentColor"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M17 19H21V17H17V15H13V17H11V15H7V17H3V15H5V13H7V11H9V7H11V3H9V7H7V11H5V13H3V15H1V17H3V19H7V21H11V19H13V21H17V19ZM17 19V17H13V19H17ZM11 19V17H7V19H11Z" fill="currentColor"/>
+<path d="M13 13H11V9H13V13Z" fill="currentColor"/>
+</svg></div>
+        <span class="regalia-eyebrow">Рейтинг · 2026</span>
+        <h3>EdTech-рейтинг №43</h3>
+        <p>№43 в рейтинге EdTech-компаний России</p>
+        <div class="regalia-meta"><a href="https://edtechs.ru" target="_blank">edtechs.ru →</a></div>
+      </div>
+      <div class="regalia-card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 9L13 5L15 5V7L17 7L17 9H19V11L15 11L15 13L19 13V15H21L21 9H19V5L15 5V3L9 3V5L5 5V9H3L3 15H5L5 19H9V21L15 21V19H19L19 15L17 15L17 17H15L15 19H13L13 15H11L11 19H9L9 17H7V15L5 15L5 13L9 13V11L5 11L5 9L7 9V7L9 7V5L11 5L11 9H13Z" fill="currentColor"/>
+</svg></div>
+        <span class="regalia-eyebrow">Рейтинг франшиз · 2026</span>
+        <h3>TopFranchise ТОП-5</h3>
+        <p>5-е место среди франшиз детского образования</p>
+        <div class="regalia-meta"><a href="https://topfranchise.ru/rejting-franshiz/2026/rejting-franshiz-detskoe-razvitie-i-obrazovanie/" target="_blank">topfranchise.ru →</a></div>
+      </div>
+      <div class="regalia-card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M22 1L22 23H6L6 21H20V17H6L6 21H4L4 3H6V15H20V3H6V1H22Z" fill="currentColor"/>
+<path d="M18 5H8V7H18V5Z" fill="currentColor"/>
+</svg></div>
+        <span class="regalia-eyebrow">Интеллектуальная собственность</span>
+        <h3>Реестр ПО + ТЗ</h3>
+        <p>Продукты в реестре отечественного ПО + товарные знаки</p>
+        <div class="regalia-meta"><span>Минцифры</span><span>Роспатент</span></div>
+      </div>
+      <div class="regalia-card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 8L16 10L14 10L14 8L16 8ZM14 10L14 12L12 12L12 10L14 10ZM12 12L12 14L10 14L10 12L12 12ZM10 10L10 12L8 12L8 10L10 10Z" fill="currentColor"/>
+<path d="M15 22H9V20H15V22ZM9 20H7V18H9V20ZM17 20H15V18H17V20ZM7 18H5V16H7V18ZM19 18H17V16H19V18ZM17 4H7V6H5V16H3V4H7V2H17V4ZM21 16H19V6H17V4H21V16Z" fill="currentColor"/>
+</svg></div>
+        <span class="regalia-eyebrow">Статусы резидента</span>
+        <h3>Сколково + МИК + МТК</h3>
+        <p>Резидент Сколково — налоговые льготы. МИК — кэшбэк инвестору по НДФЛ до 50%.</p>
+        <div class="regalia-meta"><span>3 действующих статуса</span></div>
+      </div>
+      <div class="regalia-card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7 1H17V3H13V5H11V3H7V1Z" fill="currentColor"/>
+<path d="M5 5H7V3H5V5Z" fill="currentColor"/>
+<path d="M3 7H5V5H3V7Z" fill="currentColor"/>
+<path d="M9 17H11V19H9V17Z" fill="currentColor"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9 7H7V11H3V7H1V17H3V19H5V21H7V23H17V21H19V19H21V17H23V7H21V5H19V3H17V5H19V7H21V11H17V7H15V5H13V7H15V11H9V7ZM15 17H17V13H21V17H19V19H17V21H13V19H15V17ZM9 17H7V13H3V17H5V19H7V21H11V19H13V17H15V13H9V17Z" fill="currentColor"/>
+<path d="M9 7H11V5H9V7Z" fill="currentColor"/>
+</svg></div>
+        <span class="regalia-eyebrow">Международная экспансия</span>
+        <h3>9 стран + АСИ топ-1%</h3>
+        <p>Модель работает в 9 странах. «Сильные идеи» АСИ — топ-300 из 35 000 заявок.</p>
+        <div class="regalia-meta"><a href="https://asi.ru/news/204311/" target="_blank">АСИ →</a></div>
+      </div>
+    </div>
+    <div class="section-cta fade-up">
+      <button class="btn btn-primary" onclick="openModal('apply')">Стать акционером →</button>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET — white -->
+<section class="section section--white" id="market">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">Рынок · почему сейчас</span>
+      <h2>Растущие рынки</h2>
+      <p>На общем замедлении экономики рынок EdTech продолжает расти, а Альтаирика обгоняет его в чистом офлайне.</p>
+    </div>
+    <p style="font-family:'Tiny5',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--eyebrow-light);margin-bottom:14px" class="fade-up">Глобальные рынки · прогноз к 2030–2033</p>
+    <div class="market-tags fade-up">
+      <a href="https://www.fortunebusinessinsights.com/industry-reports/virtual-reality-in-education-market-101696" target="_blank" class="market-tag">VR в образовании <strong>↗ $17→66 млрд · CAGR 18%</strong></a>
+      <a href="https://www.grandviewresearch.com/industry-analysis/artificial-intelligence-ai-education-market-report" target="_blank" class="market-tag">AI в образовании <strong>↗ $5,9→32 млрд · CAGR 31%</strong></a>
+      <a href="https://www.grandviewresearch.com/industry-analysis/stem-education-k-12-market-report" target="_blank" class="market-tag">K-12 STEM <strong>↗ $60→132 млрд · CAGR 14%</strong></a>
+      <a href="https://www.businessresearchinsights.com/market-reports/apps-for-kids-market-122277" target="_blank" class="market-tag">Детские AI-приложения <strong>↗ $1,7→16 млрд · CAGR 28%</strong></a>
+    </div>
+    <div class="grid-4" style="margin-top:20px">
+      <div style="background:var(--bg-lavender);border-radius:28px;padding:28px;display:flex;flex-direction:column" class="fade-up">
+        <div style="font-family:'AsgardFitX','Onest',sans-serif;font-size:28px;font-weight:700;text-transform:uppercase;line-height:1;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">20,2 млн</div>
+        <div style="font-size:16px;color:var(--text-body);margin-top:6px;line-height:1.4;flex:1">детей в допобразовании (87,5% охват)</div>
+        <a href="https://edu.gov.ru/activity/statistics/additional_edu" target="_blank" class="market-card-link">Минпросвещения →</a>
+      </div>
+      <div style="background:var(--bg-lavender);border-radius:28px;padding:28px;display:flex;flex-direction:column" class="fade-up">
+        <div style="font-family:'AsgardFitX','Onest',sans-serif;font-size:28px;font-weight:700;text-transform:uppercase;line-height:1;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">17 558 ₽</div>
+        <div style="font-size:16px;color:var(--text-body);margin-top:6px;line-height:1.4;flex:1">в месяц на кружки, ×2 за год</div>
+        <a href="https://mel.fm/novosti/2840937-opros-roditeli-tratyat-v-srednem-175-tysyach-rubley-v-mesyats-na-kruzhki-i-sektsii-rebenka" target="_blank" class="market-card-link">Mel.fm →</a>
+      </div>
+      <div style="background:var(--bg-lavender);border-radius:28px;padding:28px;display:flex;flex-direction:column" class="fade-up">
+        <div style="font-family:'AsgardFitX','Onest',sans-serif;font-size:28px;font-weight:700;text-transform:uppercase;line-height:1;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">154 млрд ₽</div>
+        <div style="font-size:16px;color:var(--text-body);margin-top:6px;line-height:1.4;flex:1">EdTech РФ top-100, +12%/год</div>
+        <a href="https://smartranking.ru/ru/analytics/edtechs/" target="_blank" class="market-card-link">Smart Ranking →</a>
+      </div>
+      <div style="background:var(--bg-lavender);border-radius:28px;padding:28px;display:flex;flex-direction:column" class="fade-up">
+        <div style="font-family:'AsgardFitX','Onest',sans-serif;font-size:28px;font-weight:700;text-transform:uppercase;line-height:1;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">3,72 трлн ₽</div>
+        <div style="font-size:16px;color:var(--text-body);margin-top:6px;line-height:1.4;flex:1">рынок франчайзинга, +17%/год</div>
+        <a href="https://www.forbes.ru/franchises/527501-rynok-fransiz-v-2024-godu-vyros-na-20" target="_blank" class="market-card-link">Forbes →</a>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:20px">
+      <div class="quote-card fade-up">
+        <p>«Поручено разработать меры по внедрению ИИ в образование — срок 1 июня 2026.»</p>
+        <div class="quote-author">Владимир Путин · январь 2026 · <a href="https://ria.ru/20260105/putin-2066502070.html" target="_blank" style="color:var(--purple)">РИА Новости →</a></div>
+      </div>
+      <div class="quote-card fade-up">
+        <p>«80% научных открытий делается с ИИ. Умение работать с ИИ — базовый навык.»</p>
+        <div class="quote-author">Герман Греф · <a href="https://www.rbc.ru/technology_and_media/28/08/2020/5f4900119a7947026b495660" target="_blank" style="color:var(--purple)">РБК →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINMODEL — dark -->
+<section class="section section--dark" id="finmodel">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">Финмодель</span>
+      <h2>Цифры</h2>
+      <p>Выручка управляющей компании ×3,9 за 4 года, выручка сети ×7,6 за 4 года.</p>
+    </div>
+    <div class="grid-2 fade-up">
+      <div class="card--dark">
+        <p style="font-family:'Tiny5',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:12px">Управляющая компания · 2021—2025</p>
+        <div class="bar-chart">
+          <div class="bar-wrap"><div class="bar-val">26</div><div class="bar" style="height:calc(26/102*120px)"></div><div class="bar-year">2021</div></div>
+          <div class="bar-wrap"><div class="bar-val">39</div><div class="bar" style="height:calc(39/102*120px)"></div><div class="bar-year">2022</div></div>
+          <div class="bar-wrap"><div class="bar-val">53</div><div class="bar" style="height:calc(53/102*120px)"></div><div class="bar-year">2023</div></div>
+          <div class="bar-wrap"><div class="bar-val">88</div><div class="bar" style="height:calc(88/102*120px)"></div><div class="bar-year">2024</div></div>
+          <div class="bar-wrap"><div class="bar-val">102</div><div class="bar highlight" style="height:120px"></div><div class="bar-year">2025</div></div>
+        </div>
+        <div class="growth-pill">×3,9 за 4 года</div>
+      </div>
+      <div class="card--dark">
+        <p style="font-family:'Tiny5',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:12px">Выручка сети · 2021—2025</p>
+        <div class="bar-chart">
+          <div class="bar-wrap"><div class="bar-val">77</div><div class="bar" style="height:calc(77/588*120px)"></div><div class="bar-year">2021</div></div>
+          <div class="bar-wrap"><div class="bar-val">164</div><div class="bar" style="height:calc(164/588*120px)"></div><div class="bar-year">2022</div></div>
+          <div class="bar-wrap"><div class="bar-val">265</div><div class="bar" style="height:calc(265/588*120px)"></div><div class="bar-year">2023</div></div>
+          <div class="bar-wrap"><div class="bar-val">460</div><div class="bar" style="height:calc(460/588*120px)"></div><div class="bar-year">2024</div></div>
+          <div class="bar-wrap"><div class="bar-val">588</div><div class="bar highlight" style="height:120px"></div><div class="bar-year">2025</div></div>
+        </div>
+        <div class="growth-pill">×7,6 за 4 года</div>
+      </div>
+    </div>
+    <div class="fade-up" style="margin-top:20px;background:var(--gradient);border-radius:28px;padding:28px">
+      <p style="font-family:'Tiny5',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:8px">Рост оценки компании · ×18 от первого раунда до последнего</p>
+      <div class="val-track">
+        <div class="val-line"></div>
+        <div class="val-points">
+          <div class="val-pt"><div class="val-yr">2015</div><div class="val-num">0 ₽</div></div>
+          <div class="val-pt"><div class="val-yr">2017</div><div class="val-num">42 млн</div></div>
+          <div class="val-pt"><div class="val-yr">2020</div><div class="val-num">219 млн</div></div>
+          <div class="val-pt"><div class="val-yr">2021</div><div class="val-num">285 млн</div></div>
+          <div class="val-pt"><div class="val-yr">2025</div><div class="val-num">770 млн</div></div>
+          <div class="val-pt"><div class="val-yr">2030</div><div class="val-num">IPO</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NETWORK — white -->
+<section class="section section--white" id="network">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">Сеть и новые продукты</span>
+      <h2>Нечестное преимущество</h2>
+      <p>Крупнейшая сеть дистрибуции — твёрдая база, на которой мы запускаем новые продукты при CAC ≈ 0.</p>
+    </div>
+    <div class="network-split fade-up">
+      <div class="network-img-wrap">
+        <img src="images/a453a506-3e4a-47c0-9a8b-441dc9f90d2b (1).png" alt="Зорг и дети" class="network-img">
+        <div class="network-stats-bar">
+          <div class="net-stat"><span class="net-val">6 023</span><span class="net-lbl">регистраций в тесте</span></div>
+          <div class="net-stat"><span class="net-val">90%</span><span class="net-lbl">лайков после онбординга</span></div>
+          <div class="net-stat"><span class="net-val">20%</span><span class="net-lbl">конверсия в установку</span></div>
+        </div>
+      </div>
+      <div class="network-right">
+        <div class="zorg-block">
+          <span class="zorg-eyebrow">Зорг · закрытый тест</span>
+          <h3>AI-компаньон уже валидирован сетью</h3>
+          <p style="font-size:16px;color:rgba(255,255,255,.75);margin-top:16px;line-height:1.6">Новый продукт доходит до 1,3 млн детей в год через действующую сеть — без затрат на привлечение. Такую дистрибуцию конкуренту не построить за один раунд.</p>
+          <div class="net-facts">
+            <div class="net-fact"><span class="net-fact-val">128</span><span class="net-fact-lbl">франшиз в сети</span></div>
+            <div class="net-fact"><span class="net-fact-val">52</span><span class="net-fact-lbl">региона</span></div>
+            <div class="net-fact"><span class="net-fact-val">1,3 млн</span><span class="net-fact-lbl">детей в год</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:20px">
+      <div style="background:var(--bg-lavender);border-radius:28px;padding:28px" class="fade-up card--lavender">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 12V20H18V12H20Z" fill="currentColor"/>
+<path d="M6 12L6 20H4L4 12H6Z" fill="currentColor"/>
+<path d="M20 22L4 22L4 20H20V22Z" fill="currentColor"/>
+<path d="M20 14L4 14L4 12H20V14Z" fill="currentColor"/>
+<path d="M22 12H20V9L22 9V12Z" fill="currentColor"/>
+<path d="M4 12H2L2 9L4 9L4 12Z" fill="currentColor"/>
+<path d="M15 20L13 20V8L15 8V20Z" fill="currentColor"/>
+<path d="M11 20L9 20V8L11 8V20Z" fill="currentColor"/>
+<path d="M15 5L13 5V3L15 3V5Z" fill="currentColor"/>
+<path d="M17 5H15V3H17V5Z" fill="currentColor"/>
+<path d="M17 7H15V5H17V7Z" fill="currentColor"/>
+<path d="M11 5L9 5V3L11 3V5Z" fill="currentColor"/>
+<path d="M13 7H11V5L13 5V7Z" fill="currentColor"/>
+<path d="M9 5H7V3H9V5Z" fill="currentColor"/>
+<path d="M9 7H7V5H9V7Z" fill="currentColor"/>
+<path d="M20 9L4 9L4 7L20 7V9Z" fill="currentColor"/>
+</svg></div>
+        <h3>Маркетинг сеансов</h3>
+        <p style="color:var(--text-body);font-size:16px;margin-top:8px">После сеанса франчайзи дарит ребёнку «Зорга» — ценность визита растёт при той же цене билета.</p>
+      </div>
+      <div style="background:var(--bg-lavender);border-radius:28px;padding:28px" class="fade-up card--lavender">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 3H11V1H13V3Z" fill="currentColor"/>
+<path d="M15 7H13V3H15V7Z" fill="currentColor"/>
+<path d="M17 11H15V7H17V11Z" fill="currentColor"/>
+<path d="M19 13H17V11H19V13Z" fill="currentColor"/>
+<path d="M21 15H19V13H21V15Z" fill="currentColor"/>
+<path d="M21 17V15H23V17H21Z" fill="currentColor"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M17 19H21V17H17V15H13V17H11V15H7V17H3V15H5V13H7V11H9V7H11V3H9V7H7V11H5V13H3V15H1V17H3V19H7V21H11V19H13V21H17V19ZM17 19V17H13V19H17ZM11 19V17H7V19H11Z" fill="currentColor"/>
+<path d="M13 13H11V9H13V13Z" fill="currentColor"/>
+</svg></div>
+        <h3>Доход франчайзи</h3>
+        <p style="color:var(--text-body);font-size:16px;margin-top:8px">Партнёры зарабатывают на подписках приведённых семей, усиливая экономику каждой точки.</p>
+      </div>
+      <div style="background:var(--bg-lavender);border-radius:28px;padding:28px" class="fade-up card--lavender">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 2V6H14V2L16 2Z" fill="currentColor"/>
+<path d="M10 16V14H12V12H10V14H8V16H6V18H4V20H2L2 22H4V20H6V18H8V16H10Z" fill="currentColor"/>
+<path d="M16 16H14V12H16V16Z" fill="currentColor"/>
+<path d="M12 10V8H8V10H12Z" fill="currentColor"/>
+<path d="M18 10V8H22V10H18Z" fill="currentColor"/>
+<path d="M20 6V4H18V6H20Z" fill="currentColor"/>
+<path d="M20 12V14H18V12H20Z" fill="currentColor"/>
+<path d="M12 6V4H10V6H12Z" fill="currentColor"/>
+</svg></div>
+        <h3>Вход в домохозяйство</h3>
+        <p style="color:var(--text-body);font-size:16px;margin-top:8px">«Зорг» живёт у ребёнка дома — прямой канал к родителям без посредников на долгосрочной основе.</p>
+      </div>
+    </div>
+    <div class="section-cta fade-up">
+      <button class="btn btn-primary" onclick="openModal('apply')">Стать акционером →</button>
+    </div>
+  </div>
+</section>
+
+<!-- SHAREHOLDERS — lavender -->
+<section class="section section--lavender" id="shareholders">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">Акционеры</span>
+      <h2>83 акционера</h2>
+      <p>Состоявшиеся предприниматели, эксперты EdTech и команда. Smart money, которое уже в деле.</p>
+    </div>
+    <div class="sh-chips fade-up">
+      <div class="sh-chip"><span class="sh-chip-val">42</span><span class="sh-chip-lbl">частных инвестора</span></div>
+      <div class="sh-chip"><span class="sh-chip-val">20</span><span class="sh-chip-lbl">смарт-акционеров</span></div>
+      <div class="sh-chip"><span class="sh-chip-val">10</span><span class="sh-chip-lbl">франчайзи</span></div>
+      <div class="sh-chip"><span class="sh-chip-val">10</span><span class="sh-chip-lbl">сотрудников</span></div>
+      <div class="sh-chip"><span class="sh-chip-val">1</span><span class="sh-chip-lbl">фонд</span></div>
+    </div>
+    <div class="sh-grid">
+      <div class="sh-person fade-up"><img class="sh-avatar" src="https://invest.altairika.ru/assets/shareholders/medvedko.jpg" alt="" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23e8e0f5%22 width=%22200%22 height=%22200%22 rx=%2224%22/%3E%3C/svg%3E'"><h3 class="sh-name">Дмитрий Медведко</h3><div class="sh-role">ex Positive Technologies</div></div>
+      <div class="sh-person fade-up"><img class="sh-avatar" src="https://invest.altairika.ru/assets/shareholders/ivakhin.jpg" alt="" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23e8e0f5%22 width=%22200%22 height=%22200%22 rx=%2224%22/%3E%3C/svg%3E'"><h3 class="sh-name">Илья Ивахин</h3><div class="sh-role">Дважды лучший трекер России</div></div>
+      <div class="sh-person fade-up"><img class="sh-avatar" src="https://invest.altairika.ru/assets/shareholders/kizeev.jpg" alt="" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23e8e0f5%22 width=%22200%22 height=%22200%22 rx=%2224%22/%3E%3C/svg%3E'"><h3 class="sh-name">Вениамин Кизеев</h3><div class="sh-role">Основатель WinCorp (корп. EdTech)</div></div>
+      <div class="sh-person fade-up"><img class="sh-avatar" src="https://invest.altairika.ru/assets/shareholders/aksenova.jpg" alt="" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23e8e0f5%22 width=%22200%22 height=%22200%22 rx=%2224%22/%3E%3C/svg%3E'"><h3 class="sh-name">Мария Аксенова</h3><div class="sh-role">Автор энциклопедии «Аванта», премия «Знание»</div></div>
+      <div class="sh-person fade-up"><img class="sh-avatar" src="https://invest.altairika.ru/assets/shareholders/shagraev.jpg" alt="" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23e8e0f5%22 width=%22200%22 height=%22200%22 rx=%2224%22/%3E%3C/svg%3E'"><h3 class="sh-name">Алексей Шаграев</h3><div class="sh-role">Создатель Яндекс.Репетитор, ex-Google</div></div>
+      <div class="sh-person fade-up"><img class="sh-avatar" src="https://invest.altairika.ru/assets/shareholders/dorokhov.jpg" alt="" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23e8e0f5%22 width=%22200%22 height=%22200%22 rx=%2224%22/%3E%3C/svg%3E'"><h3 class="sh-name">Владимир Дорохов</h3><div class="sh-role">Сооснователь STS Logistic (5 млрд)</div></div>
+      <div class="sh-person fade-up"><img class="sh-avatar" src="https://invest.altairika.ru/assets/shareholders/ulitenko.jpg" alt="" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23e8e0f5%22 width=%22200%22 height=%22200%22 rx=%2224%22/%3E%3C/svg%3E'"><h3 class="sh-name">Алексей Улитенко</h3><div class="sh-role">Вице-президент Unex (Европа и СНГ)</div></div>
+      <div class="sh-person fade-up"><img class="sh-avatar" src="https://invest.altairika.ru/assets/shareholders/toktamysov.jpg" alt="" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23e8e0f5%22 width=%22200%22 height=%22200%22 rx=%2224%22/%3E%3C/svg%3E'"><h3 class="sh-name">Даурен Токтамысов</h3><div class="sh-role">ex-финдиректор Даблби</div></div>
+      <div class="sh-person fade-up"><img class="sh-avatar" src="https://invest.altairika.ru/assets/shareholders/klenovskaya.jpg" alt="" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23e8e0f5%22 width=%22200%22 height=%22200%22 rx=%2224%22/%3E%3C/svg%3E'"><h3 class="sh-name">Марья Кленовская</h3><div class="sh-role">Сооснователь «ЖизньМарт»</div></div>
+      <div class="sh-person fade-up"><img class="sh-avatar" src="https://invest.altairika.ru/assets/shareholders/gazukin.png" alt="" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23e8e0f5%22 width=%22200%22 height=%22200%22 rx=%2224%22/%3E%3C/svg%3E'"><h3 class="sh-name">Денис Газукин</h3><div class="sh-role">Серийный предприниматель, 25+ лет в IT</div></div>
+    </div>
+    <div style="text-align:center;margin-top:48px" class="fade-up">
+      <button class="btn btn-primary" onclick="openModal('apply')">Присоединиться к акционерам →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ROUND — white -->
+<section class="section section--white" id="round">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">Сотрудничество</span>
+      <h2>Готовы к сотрудничеству</h2>
+      <p>Раунд адресован не только капиталу, но и экспертизе, которая ускорит компанию на пути к IPO.</p>
+    </div>
+    <div class="grid-3 fade-up">
+      <div class="smart-tag"><div class="icon-wrap" style="margin-bottom:16px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M22 1L22 23H6L6 21H20V17H6L6 21H4L4 3H6V15H20V3H6V1H22Z" fill="currentColor"/>
+<path d="M18 5H8V7H18V5Z" fill="currentColor"/>
+</svg></div><strong>EdTech</strong><span>Экспертиза в B2B/B2C или цифровом обучении</span></div>
+      <div class="smart-tag"><div class="icon-wrap" style="margin-bottom:16px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 8L16 10L14 10L14 8L16 8ZM14 10L14 12L12 12L12 10L14 10ZM12 12L12 14L10 14L10 12L12 12ZM10 10L10 12L8 12L8 10L10 10Z" fill="currentColor"/>
+<path d="M15 22H9V20H15V22ZM9 20H7V18H9V20ZM17 20H15V18H17V20ZM7 18H5V16H7V18ZM19 18H17V16H19V18ZM17 4H7V6H5V16H3V4H7V2H17V4ZM21 16H19V6H17V4H21V16Z" fill="currentColor"/>
+</svg></div><strong>Школы · B2G</strong><span>Можете усилить направление работы со школами</span></div>
+      <div class="smart-tag"><div class="icon-wrap" style="margin-bottom:16px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 2V6H14V2L16 2Z" fill="currentColor"/>
+<path d="M10 16V14H12V12H10V14H8V16H6V18H4V20H2L2 22H4V20H6V18H8V16H10Z" fill="currentColor"/>
+<path d="M16 16H14V12H16V16Z" fill="currentColor"/>
+<path d="M12 10V8H8V10H12Z" fill="currentColor"/>
+<path d="M18 10V8H22V10H18Z" fill="currentColor"/>
+<path d="M20 6V4H18V6H20Z" fill="currentColor"/>
+<path d="M20 12V14H18V12H20Z" fill="currentColor"/>
+<path d="M12 6V4H10V6H12Z" fill="currentColor"/>
+</svg></div><strong>AI</strong><span>Опыт в AI и генеративных технологиях</span></div>
+      <div class="smart-tag"><div class="icon-wrap" style="margin-bottom:16px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7 1H17V3H7V1Z" fill="currentColor"/>
+<path d="M5 5V3H7V5H5Z" fill="currentColor"/>
+<path d="M5 15H3V5H5V15Z" fill="currentColor"/>
+<path d="M7 17H5V15H7V17Z" fill="currentColor"/>
+<path d="M9 19H7V17H9V19Z" fill="currentColor"/>
+<path d="M11 21H9V19H11V21Z" fill="currentColor"/>
+<path d="M13 21V23H11V21H13Z" fill="currentColor"/>
+<path d="M15 19V21H13V19H15Z" fill="currentColor"/>
+<path d="M17 17H15V19H17V17Z" fill="currentColor"/>
+<path d="M19 15V17H17V15H19Z" fill="currentColor"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19 5V3H17V5H19ZM19 5H21V15H19V5Z" fill="currentColor"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14 6H10V8H8V12H10V14H14V12H16V8H14V6ZM14 8V12H10V8H14Z" fill="currentColor"/>
+</svg></div><strong>Ритейл</strong><span>Опыт в детском ритейле и розничных сетях</span></div>
+      <div class="smart-tag"><div class="icon-wrap" style="margin-bottom:16px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 3H11V1H13V3Z" fill="currentColor"/>
+<path d="M15 7H13V3H15V7Z" fill="currentColor"/>
+<path d="M17 11H15V7H17V11Z" fill="currentColor"/>
+<path d="M19 13H17V11H19V13Z" fill="currentColor"/>
+<path d="M21 15H19V13H21V15Z" fill="currentColor"/>
+<path d="M21 17V15H23V17H21Z" fill="currentColor"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M17 19H21V17H17V15H13V17H11V15H7V17H3V15H5V13H7V11H9V7H11V3H9V7H7V11H5V13H3V15H1V17H3V19H7V21H11V19H13V21H17V19ZM17 19V17H13V19H17ZM11 19V17H7V19H11Z" fill="currentColor"/>
+<path d="M13 13H11V9H13V13Z" fill="currentColor"/>
+</svg></div><strong>Раунды</strong><span>Готовы участвовать в сборах следующих раундов</span></div>
+      <div class="smart-tag"><div class="icon-wrap" style="margin-bottom:16px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 3H19V5H5V3Z" fill="currentColor"/>
+<path d="M5 17H3V5H5V17Z" fill="currentColor"/>
+<path d="M17 19H5V17H17V19Z" fill="currentColor"/>
+<path d="M19 19H21V5H19V19Z" fill="currentColor"/>
+<path d="M19 19H17V21H19V19Z" fill="currentColor"/>
+</svg></div><strong>Медиа · PR</strong><span>Помощь в выстраивании публичности и IR</span></div>
+    </div>
+    <div class="mik-block fade-up">
+      <div class="mik-badge">−50%</div>
+      <div class="mik-text">
+        <strong>Городская программа поддержки инвесторов — до 50%</strong>
+        Аккредитованный в МИК / МВФ инвестор-физлицо может претендовать на возмещение части вложений (до 50%, но не более 10 млн ₽ и не более уплаченного НДФЛ за 3 года). Расскажем об условиях.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS — lavender -->
+<section class="section section--lavender" id="plans">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">Развитие</span>
+      <h2>Ближайшие планы</h2>
+      <p>Приоритеты на ближайший период — расширение ядра и запуск новых направлений.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M7 1H17V3H7V1Z" fill="currentColor"/>
+<path d="M5 5V3H7V5H5Z" fill="currentColor"/>
+<path d="M5 15H3V5H5V15Z" fill="currentColor"/>
+<path d="M7 17H5V15H7V17Z" fill="currentColor"/>
+<path d="M9 19H7V17H9V19Z" fill="currentColor"/>
+<path d="M11 21H9V19H11V21Z" fill="currentColor"/>
+<path d="M13 21V23H11V21H13Z" fill="currentColor"/>
+<path d="M15 19V21H13V19H15Z" fill="currentColor"/>
+<path d="M17 17H15V19H17V17Z" fill="currentColor"/>
+<path d="M19 15V17H17V15H19Z" fill="currentColor"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M19 5V3H17V5H19ZM19 5H21V15H19V5Z" fill="currentColor"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M14 6H10V8H8V12H10V14H14V12H16V8H14V6ZM14 8V12H10V8H14Z" fill="currentColor"/>
+</svg></div>
+        <p style="font-family:'Tiny5',monospace;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--eyebrow-light);margin-bottom:8px">01</p>
+        <h3>Собственная розница</h3>
+        <p style="color:var(--text-body);margin-top:8px">Запуск и масштабирование собственных точек.</p>
+      </div>
+      <div class="card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 11L13 11L13 9L15 9V11Z" fill="currentColor"/>
+<path d="M13 9L11 9L11 3L13 3L13 9Z" fill="currentColor"/>
+<path d="M11 11L9 11L9 9L11 9L11 11Z" fill="currentColor"/>
+<path d="M9 13L3 13L3 11L9 11L9 13Z" fill="currentColor"/>
+<path d="M11 15L9 15L9 13H11L11 15Z" fill="currentColor"/>
+<path d="M13 21L11 21L11 15H13L13 21Z" fill="currentColor"/>
+<path d="M15 15H13L13 13L15 13V15Z" fill="currentColor"/>
+<path d="M21 13H15V11L21 11V13Z" fill="currentColor"/>
+</svg></div>
+        <p style="font-family:'Tiny5',monospace;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--eyebrow-light);margin-bottom:8px">02</p>
+        <h3>Зорг · AI</h3>
+        <p style="color:var(--text-body);margin-top:8px">ИИ-компаньон, дистрибуция через сеть при CAC = 0.</p>
+      </div>
+      <div class="card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M22 1L22 23H6L6 21H20V17H6L6 21H4L4 3H6V15H20V3H6V1H22Z" fill="currentColor"/>
+<path d="M18 5H8V7H18V5Z" fill="currentColor"/>
+</svg></div>
+        <p style="font-family:'Tiny5',monospace;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--eyebrow-light);margin-bottom:8px">03</p>
+        <h3>Курсы по ИИ</h3>
+        <p style="color:var(--text-body);margin-top:8px">Курсы для детей на готовой дистрибуции к 1,3 млн.</p>
+      </div>
+      <div class="card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 3H11V1H13V3Z" fill="currentColor"/>
+<path d="M15 7H13V3H15V7Z" fill="currentColor"/>
+<path d="M17 11H15V7H17V11Z" fill="currentColor"/>
+<path d="M19 13H17V11H19V13Z" fill="currentColor"/>
+<path d="M21 15H19V13H21V15Z" fill="currentColor"/>
+<path d="M21 17V15H23V17H21Z" fill="currentColor"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M17 19H21V17H17V15H13V17H11V15H7V17H3V15H5V13H7V11H9V7H11V3H9V7H7V11H5V13H3V15H1V17H3V19H7V21H11V19H13V21H17V19ZM17 19V17H13V19H17ZM11 19V17H7V19H11Z" fill="currentColor"/>
+<path d="M13 13H11V9H13V13Z" fill="currentColor"/>
+</svg></div>
+        <p style="font-family:'Tiny5',monospace;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--eyebrow-light);margin-bottom:8px">04</p>
+        <h3>AI Native</h3>
+        <p style="color:var(--text-body);margin-top:8px">80% сотрудников уже используют AI в процессах.</p>
+      </div>
+    </div>
+    <div class="section-cta fade-up">
+      <button class="btn btn-primary" onclick="openModal('apply')">Стать акционером →</button>
+    </div>
+  </div>
+</section>
+
+<!-- DATAROOM — dark -->
+<section class="section section--dark" id="docs">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">Датарум</span>
+      <h2>Пакет документов</h2>
+      <p>Демо продуктов, финмодель, документы. Закрытые материалы — после заявки и NDA.</p>
+    </div>
+    <div class="grid-3">
+      <div class="dataroom-card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 11L13 11L13 9L15 9V11Z" fill="currentColor"/>
+<path d="M13 9L11 9L11 3L13 3L13 9Z" fill="currentColor"/>
+<path d="M11 11L9 11L9 9L11 9L11 11Z" fill="currentColor"/>
+<path d="M9 13L3 13L3 11L9 11L9 13Z" fill="currentColor"/>
+<path d="M11 15L9 15L9 13H11L11 15Z" fill="currentColor"/>
+<path d="M13 21L11 21L11 15H13L13 21Z" fill="currentColor"/>
+<path d="M15 15H13L13 13L15 13V15Z" fill="currentColor"/>
+<path d="M21 13H15V11L21 11V13Z" fill="currentColor"/>
+</svg></div>
+        <h3>Демо «Зорга»</h3>
+        <p>ИИ-компаньон для детей 6–12. Инвайт-код: <strong style="color:#fff">55555</strong></p>
+        <a class="doc-btn" href="#" target="_blank">Открыть демо →</a>
+      </div>
+      <div class="dataroom-card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 3H11V1H13V3Z" fill="currentColor"/>
+<path d="M15 7H13V3H15V7Z" fill="currentColor"/>
+<path d="M17 11H15V7H17V11Z" fill="currentColor"/>
+<path d="M19 13H17V11H19V13Z" fill="currentColor"/>
+<path d="M21 15H19V13H21V15Z" fill="currentColor"/>
+<path d="M21 17V15H23V17H21Z" fill="currentColor"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M17 19H21V17H17V15H13V17H11V15H7V17H3V15H5V13H7V11H9V7H11V3H9V7H7V11H5V13H3V15H1V17H3V19H7V21H11V19H13V21H17V19ZM17 19V17H13V19H17ZM11 19V17H7V19H11Z" fill="currentColor"/>
+<path d="M13 13H11V9H13V13Z" fill="currentColor"/>
+</svg></div>
+        <h3>B2C-приложение</h3>
+        <p>Приложение Altairika с VR-фильмами.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:20px">
+          <a class="doc-btn" href="https://apps.apple.com/ru/app/altairika/id6476276656" target="_blank">App Store →</a>
+          <a class="doc-btn" href="https://play.google.com/store/apps/details?id=com.altairika.vrplayer" target="_blank">Google Play →</a>
+        </div>
+      </div>
+      <div class="dataroom-card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 11V17H17V11H15Z" fill="currentColor"/>
+<path d="M9 13V11H11V13H9Z" fill="currentColor"/>
+<path d="M9 13H7V15H9V17H11V15H13V13H11V15H9V13Z" fill="currentColor"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M13 2V4H15V6H3L3 22H21V6H17V4H15V2H13ZM19 8V20H5L5 8H19Z" fill="currentColor"/>
+</svg></div>
+        <h3>Каталог контента</h3>
+        <p>180+ VR-программ по естествознанию и наукам.</p>
+        <a class="doc-btn" href="https://altairika.ru" target="_blank">Посмотреть →</a>
+      </div>
+      <div class="dataroom-card fade-up">
+        <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 3H19V5H5V3Z" fill="currentColor"/>
+<path d="M5 17H3V5H5V17Z" fill="currentColor"/>
+<path d="M17 19H5V17H17V19Z" fill="currentColor"/>
+<path d="M19 19H21V5H19V19Z" fill="currentColor"/>
+<path d="M19 19H17V21H19V19Z" fill="currentColor"/>
+</svg></div>
+        <h3>Публикации и награды</h3>
+        <p>Forbes, Коммерсантъ, CNews, vc.ru о компании.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:20px">
+          <a class="doc-btn" href="https://altairika.ru/company/publications" target="_blank">Публикации →</a>
+          <a class="doc-btn" href="https://altairika.ru/company/awards" target="_blank">Награды →</a>
+        </div>
+      </div>
+      <div class="dataroom-card fade-up">
+        <div class="card-top">
+          <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M22 1L22 23H6L6 21H20V17H6L6 21H4L4 3H6V15H20V3H6V1H22Z" fill="currentColor"/>
+<path d="M18 5H8V7H18V5Z" fill="currentColor"/>
+</svg></div>
+          <div class="nda-label">Под NDA</div>
+        </div>
+        <h3>Документы</h3>
+        <p>Учредительные, ИС, статусы, структура сделки, бухгалтерия, список акционеров.</p>
+        <button class="doc-btn" onclick="openModal('apply')">Датарум →</button>
+      </div>
+      <div class="dataroom-card fade-up">
+        <div class="card-top">
+          <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 9L13 5L15 5V7L17 7L17 9H19V11L15 11L15 13L19 13V15H21L21 9H19V5L15 5V3L9 3V5L5 5V9H3L3 15H5L5 19H9V21L15 21V19H19L19 15L17 15L17 17H15L15 19H13L13 15H11L11 19H9L9 17H7V15L5 15L5 13L9 13V11L5 11L5 9L7 9V7L9 7V5L11 5L11 9H13Z" fill="currentColor"/>
+</svg></div>
+          <div class="nda-label">Под NDA</div>
+        </div>
+        <h3>Финмодель</h3>
+        <p>Полная DCF-модель с фактическими данными, прогнозами и юнит-экономикой.</p>
+        <button class="doc-btn" onclick="openModal('apply')">Датарум →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY — gradient, 2-col inline form -->
+<section class="section section--gradient" id="apply">
+  <div class="container">
+    <div class="apply-grid fade-up">
+      <div class="apply-info">
+        <span class="eyebrow">Заявка</span>
+        <h2>Стать акционером</h2>
+        <p>Оставьте контакт — пришлём NDA и доступ к датаруму, свяжемся лично.</p>
+        <ul class="apply-perks">
+          <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 11L13 11L13 9L15 9V11Z" fill="currentColor"/>
+<path d="M13 9L11 9L11 3L13 3L13 9Z" fill="currentColor"/>
+<path d="M11 11L9 11L9 9L11 9L11 11Z" fill="currentColor"/>
+<path d="M9 13L3 13L3 11L9 11L9 13Z" fill="currentColor"/>
+<path d="M11 15L9 15L9 13H11L11 15Z" fill="currentColor"/>
+<path d="M13 21L11 21L11 15H13L13 21Z" fill="currentColor"/>
+<path d="M15 15H13L13 13L15 13V15Z" fill="currentColor"/>
+<path d="M21 13H15V11L21 11V13Z" fill="currentColor"/>
+</svg>NDA и датарум — полный пакет документов и финмодель</li>
+          <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 11L13 11L13 9L15 9V11Z" fill="currentColor"/>
+<path d="M13 9L11 9L11 3L13 3L13 9Z" fill="currentColor"/>
+<path d="M11 11L9 11L9 9L11 9L11 11Z" fill="currentColor"/>
+<path d="M9 13L3 13L3 11L9 11L9 13Z" fill="currentColor"/>
+<path d="M11 15L9 15L9 13H11L11 15Z" fill="currentColor"/>
+<path d="M13 21L11 21L11 15H13L13 21Z" fill="currentColor"/>
+<path d="M15 15H13L13 13L15 13V15Z" fill="currentColor"/>
+<path d="M21 13H15V11L21 11V13Z" fill="currentColor"/>
+</svg>Личный контакт — в течение недели свяжется основатель</li>
+          <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 11L13 11L13 9L15 9V11Z" fill="currentColor"/>
+<path d="M13 9L11 9L11 3L13 3L13 9Z" fill="currentColor"/>
+<path d="M11 11L9 11L9 9L11 9L11 11Z" fill="currentColor"/>
+<path d="M9 13L3 13L3 11L9 11L9 13Z" fill="currentColor"/>
+<path d="M11 15L9 15L9 13H11L11 15Z" fill="currentColor"/>
+<path d="M13 21L11 21L11 15H13L13 21Z" fill="currentColor"/>
+<path d="M15 15H13L13 13L15 13V15Z" fill="currentColor"/>
+<path d="M21 13H15V11L21 11V13Z" fill="currentColor"/>
+</svg>Помощь с НДФЛ-кэшбэком и аккредитацией в МИК / МВФ</li>
+        </ul>
+      </div>
+      <div class="apply-form-card">
+        <div id="inlineStep1">
+          <p class="apply-form-sub">Шаг 1 из 2 · ~5 минут</p>
+          <div class="field-group"><label>Имя *</label><input class="field" type="text" id="inlineName" autocomplete="name" required placeholder="Иван"></div>
+          <div class="field-group"><label>Телефон *</label><input class="field" type="tel" id="inlinePhone" autocomplete="tel" inputmode="numeric" pattern="[\+\d\s\-\(\)]{10,20}" required placeholder="+7 (___) ___-__-__" oninput="this.value = this.value.replace(/[^0-9]/g, '');"></div>
+          <div class="field-group"><label>Email *</label><input class="field" type="email" id="inlineEmail" autocomplete="email" required placeholder="email@example.com"></div>
+          <div class="field-group">
+            <label>Удобный канал</label>
+            <div class="toggle-group">
+              <label class="toggle-btn"><input type="radio" name="ichannel" value="phone" checked><span>Телефон</span></label>
+              <label class="toggle-btn"><input type="radio" name="ichannel" value="telegram"><span>Telegram</span></label>
+              <label class="toggle-btn"><input type="radio" name="ichannel" value="whatsapp"><span>WhatsApp</span></label>
+            </div>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" id="iconsent" checked>
+            <label for="iconsent">Я соглашаюсь на обработку персональных данных в соответствии с <a href="https://altairika.ru/privacy" target="_blank">политикой конфиденциальности</a>. Информация на сайте не является публичной офертой.</label>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="inlineNext()">Далее →</button>
+        </div>
+        <div id="inlineStep2" style="display:none">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+            <button class="btn btn-outline" style="height:36px;padding:0 16px;font-size:14px;border-radius:14px;flex-shrink:0" onclick="inlineBack()">← Назад</button>
+            <p class="apply-form-sub" style="margin-bottom:0">Шаг 2 из 2</p>
+          </div>
+          <div class="field-group"><label>Сумма инвестиций *</label>
+            <select class="field" id="inlineAmount" required><option value="">Выберите диапазон</option><option>до 1 млн ₽</option><option>1–5 млн ₽</option><option>5–10 млн ₽</option><option>10–20 млн ₽</option><option>более 20 млн ₽</option></select>
+          </div>
+          <div class="field-group"><label>Инвестировали ли ранее в компании? Если да — какие и сколько</label><textarea class="field" id="inlinePrior" placeholder="Например, венчурные сделки, прямые инвестиции, суммы и так далее"></textarea></div>
+          <div class="field-group"><label>Ваша экспертиза *</label><textarea class="field" id="inlineExpert" required placeholder="EdTech, AI, ритейл..."></textarea></div>
+          <div class="field-group"><label>Есть ли аккредитация инвестора в Московском венчурном фонде (МВФ)?</label>
+            <div class="toggle-group">
+              <label class="toggle-btn"><input type="radio" name="imvf" value="yes"><span>Да</span></label>
+              <label class="toggle-btn"><input type="radio" name="imvf" value="no" checked><span>Нет</span></label>
+              <label class="toggle-btn"><input type="radio" name="imvf" value="unknown"><span>Не знаю</span></label>
+            </div>
+          </div>
+          <div class="field-group"><label>Хотите получить кэшбэк по НДФЛ?</label>
+            <div class="toggle-group">
+              <label class="toggle-btn"><input type="radio" name="indfl" value="yes"><span>Да, интересно</span></label>
+              <label class="toggle-btn"><input type="radio" name="indfl" value="no" checked><span>Нет</span></label>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="inlineSubmit()">Отправить заявку →</button>
+        </div>
+        <div id="inlineSuccess" style="display:none;text-align:center;padding:20px 0">
+          <div style="font-size:40px;margin-bottom:16px">🎉</div>
+          <h3 style="color:var(--text-heading)">Спасибо!<br>Свяжемся с вами</h3>
+          <p style="margin-top:12px;color:var(--text-body)">Пришлём NDA и доступ к датаруму. Основатель свяжется в течение недели.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS — white -->
+<section class="section section--white" id="press">
+  <div class="container">
+    <div class="section-intro fade-up">
+      <span class="eyebrow">Публикации в СМИ</span>
+      <h2>О нас пишут</h2>
+      <p>Forbes, Коммерсантъ, CNews, vc.ru, НИУ ВШЭ — о компании и рынке детского EdTech.</p>
+    </div>
+    <div class="press-list fade-up">
+      <a class="press-item" href="https://www.vedomosti.ru/press_releases/2025/12/16/kak-tehnologii-menyayut-shkolu-v-niu-vshe-obsudili-rol-ii-i-vr-v-obrazovanii" target="_blank">
+        <div class="press-source">ВШЭ · Ведомости</div>
+        <div class="press-headline">Форум технологий в образовании с НИУ ВШЭ: роль ИИ и VR в школе</div>
+        <div class="press-date">16.12.2025</div>
+      </a>
+      <a class="press-item" href="https://www.forbes.ru/franchises/547333-al-tairika-vyhodit-na-rynok-ii-assistentov-i-rassiraet-prodazi-na-marketplejsah" target="_blank">
+        <div class="press-source">Forbes</div>
+        <div class="press-headline">«Альтаирика» выходит на рынок ИИ-ассистентов и расширяет продажи</div>
+        <div class="press-date">07.10.2025</div>
+      </a>
+      <a class="press-item" href="https://vc.ru/id4994551/2257985-altairika-privlekla-397-mln-rublej-vr-kontent" target="_blank">
+        <div class="press-source">vc.ru</div>
+        <div class="press-headline">Altairika привлекла 39,7 млн рублей на разработку VR-контента (Pre-IPO)</div>
+        <div class="press-date">06.10.2025</div>
+      </a>
+      <a class="press-item" href="https://biz.cnews.ru/news/line/2025-08-15_lender_invest_zapustila_produkt" target="_blank">
+        <div class="press-source">CNews</div>
+        <div class="press-headline">Lender Invest запустила Pre-IPO: первым эмитентом стала Altairika</div>
+        <div class="press-date">15.08.2025</div>
+      </a>
+      <a class="press-item" href="https://www.forbes.ru/education/536312-samye-uspesnye-fransizy-v-sfere-obrazovania-rejting-forbes" target="_blank">
+        <div class="press-source">Forbes</div>
+        <div class="press-headline">Самые успешные франшизы в сфере образования — рейтинг Forbes</div>
+        <div class="press-date">03.07.2025</div>
+      </a>
+      <a class="press-item" href="https://special.kommersant.ru/sber500-gigachat/" target="_blank">
+        <div class="press-source">Коммерсантъ</div>
+        <div class="press-headline">Топ-40 стартапов, повышающих эффективность бизнеса с помощью ИИ (Sber500)</div>
+        <div class="press-date">2025</div>
+      </a>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:28px" class="fade-up">
+      <a href="https://altairika.ru/company/publications" target="_blank" class="btn btn-outline">Все публикации →</a>
+      <a href="https://altairika.ru/company/awards" target="_blank" class="btn btn-outline">Награды →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <svg height="26" style="display:block;margin-bottom:16px" viewBox="0 0 251 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M23.6056 13.6049C21.9143 13.664 20.3124 14.3638 19.1372 15.557C17.962 16.7502 17.3052 18.3438 17.3052 20.002C17.3052 21.6602 17.962 23.2537 19.1372 24.4469C20.3124 25.6401 21.9143 26.34 23.6056 26.399C20.7285 26.3918 17.8819 25.8224 15.2322 24.7239C12.5826 23.6255 10.1832 22.0202 8.17459 20.002C10.1835 17.9829 12.5835 16.3769 15.2339 15.2781C17.8843 14.1793 20.7318 13.6098 23.6097 13.6029V7.20581C18.8953 7.22837 14.2623 8.41189 10.1367 10.6475C6.01111 12.8832 2.52538 16.0992 0 19.9999C2.52566 23.9004 6.01145 27.1162 10.137 29.3518C14.2625 31.5874 18.8953 32.7711 23.6097 32.794V26.4031C25.292 26.3311 26.881 25.6257 28.0454 24.4339C29.2099 23.2421 29.8598 21.6559 29.8598 20.006C29.8598 18.3562 29.2099 16.7699 28.0454 15.5781C26.881 14.3863 25.292 13.6809 23.6097 13.609" fill="#FFA502"/>
+<path d="M217.413 28.2543L219.363 26.3402L224.659 32.7407H232.67L224.17 22.3116L232.011 14.5054H224.172L217.413 20.8654V13.623H210.792V32.7306H217.413V28.2543Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M144.549 32.7617H137.963V30.9697C137.261 31.5993 136.436 32.0833 135.538 32.3926C134.64 32.7019 133.687 32.83 132.737 32.7695C131.106 32.7892 129.499 32.3889 128.076 31.6074C126.672 30.8288 125.518 29.6786 124.748 28.2891C123.927 26.7561 123.526 25.04 123.585 23.3096C123.524 21.5142 123.923 19.7322 124.746 18.127C125.518 16.7472 126.672 15.6086 128.074 14.8418C129.5 14.0717 131.107 13.6773 132.735 13.6973C133.707 13.6813 134.672 13.8594 135.572 14.2207C136.471 14.5821 137.286 15.1197 137.967 15.7998V13.6973L144.549 13.6875V32.7617ZM134.127 18.8408C133.066 18.8409 132.046 19.2459 131.284 19.9697C130.499 20.9084 130.101 22.1014 130.169 23.3135C130.099 24.4713 130.497 25.6099 131.278 26.4814C132.035 27.2154 133.056 27.627 134.121 27.627C135.185 27.6269 136.207 27.2154 136.963 26.4814L136.969 26.4697C137.748 25.5972 138.146 24.4592 138.077 23.3018C138.142 22.0949 137.747 20.9072 136.969 19.9697C136.207 19.246 135.188 18.8408 134.127 18.8408Z" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M250.98 32.7295H244.394V30.9375C243.692 31.567 242.866 32.0511 241.968 32.3604C241.07 32.6696 240.117 32.7977 239.168 32.7373C237.537 32.757 235.929 32.3566 234.506 31.5752C233.102 30.7966 231.949 29.6464 231.178 28.2568C230.357 26.7239 229.956 25.0078 230.015 23.2773C229.955 21.482 230.354 19.7 231.176 18.0947C231.949 16.715 233.102 15.5764 234.505 14.8096C235.931 14.0395 237.537 13.6451 239.166 13.665C240.138 13.649 241.103 13.8271 242.003 14.1885C242.902 14.5499 243.717 15.0875 244.398 15.7676V13.665L250.98 13.6553V32.7295ZM240.557 18.8086C239.496 18.8087 238.477 19.2137 237.714 19.9375C236.929 20.8762 236.532 22.0692 236.599 23.2812C236.529 24.4391 236.928 25.5777 237.709 26.4492C238.465 27.1832 239.487 27.5947 240.551 27.5947C241.616 27.5947 242.637 27.1832 243.394 26.4492L243.4 26.4375C244.179 25.565 244.577 24.4269 244.507 23.2695C244.573 22.0627 244.178 20.875 243.4 19.9375C242.638 19.2138 241.618 18.8086 240.557 18.8086Z" fill="white"/>
+<path d="M57.9609 8.01953L68.2578 32.7598H61.0615L58.9453 27.6719H49.7783L47.6611 32.7656H40.4668L50.7559 8.01953L51.0596 7.28906H57.6543L57.9609 8.01953ZM51.9229 22.5264L56.8096 22.5283L54.3721 16.666L51.9229 22.5264Z" fill="white"/>
+<path d="M179.421 32.5354C177.83 32.5354 176.47 32.1919 175.34 31.505C174.211 30.7952 173.346 29.7419 172.747 28.3451C172.171 26.9254 171.882 25.1165 171.882 22.9183C171.882 20.6972 172.159 18.8883 172.712 17.4916C173.266 16.0719 174.096 15.0186 175.202 14.3317C176.332 13.6447 177.738 13.3013 179.421 13.3013C181.127 13.3013 182.672 13.702 184.055 14.5034C185.461 15.2819 186.568 16.3925 187.375 17.835C188.205 19.2547 188.619 20.9491 188.619 22.9183C188.619 24.8875 188.205 26.5934 187.375 28.036C186.568 29.4785 185.461 30.5891 184.055 31.3676C182.672 32.1461 181.127 32.5354 179.421 32.5354ZM167.629 38.8895V13.6104H173.888V16.7703L173.853 22.9183L174.199 29.1007V38.8895H167.629ZM178.038 27.349C178.775 27.349 179.432 27.1773 180.009 26.8338C180.608 26.4904 181.081 25.9866 181.427 25.3226C181.796 24.6586 181.98 23.8571 181.98 22.9183C181.98 21.9795 181.796 21.1781 181.427 20.5141C181.081 19.85 180.608 19.3463 180.009 19.0028C179.432 18.6593 178.775 18.4876 178.038 18.4876C177.3 18.4876 176.631 18.6593 176.032 19.0028C175.456 19.3463 174.983 19.85 174.614 20.5141C174.268 21.1781 174.096 21.9795 174.096 22.9183C174.096 23.8571 174.268 24.6586 174.614 25.3226C174.983 25.9866 175.456 26.4904 176.032 26.8338C176.631 27.1773 177.3 27.349 178.038 27.349Z" fill="white"/>
+<path d="M146.638 32.7407V13.623H153.148V25.0969L159.532 13.623H165.559V32.7407H159.015V22.9974L152.7 32.7407H146.638Z" fill="white"/>
+<path d="M189.802 32.7407V13.623H196.312V25.0969L202.696 13.623H208.723V32.7407H202.179V22.9974L195.864 32.7407H189.802Z" fill="white"/>
+<path d="M110.864 32.7535V17.4139L112.283 18.8498H104.805V13.6875H123.431V18.8498H115.953L117.407 17.4139V32.7535H110.864Z" fill="white"/>
+<path d="M100.123 19.9782C102.6 20.001 104.493 20.548 105.8 21.6191C107.108 22.6903 107.761 24.2172 107.761 26.2C107.761 28.2512 107.004 29.8693 105.49 31.0544C103.999 32.2167 101.935 32.7865 99.2968 32.7637H90.6143L90.623 13.623H97.1264L97.1176 19.9782H100.123ZM98.6431 28.3196C99.423 28.3196 100.031 28.1372 100.467 27.7726C100.903 27.4079 101.121 26.8496 101.121 26.0975C101.121 25.3226 100.903 24.7756 100.467 24.4565C100.054 24.1375 99.4459 23.9665 98.6431 23.9438H97.1176V28.2854L98.6431 28.3196Z" fill="white"/>
+<path d="M68.8848 32.7873L69.163 27.4482C69.3253 27.4712 69.476 27.4941 69.6151 27.5171C69.7542 27.5171 69.8817 27.5171 69.9976 27.5171C70.5772 27.5171 71.0293 27.3793 71.3539 27.1037C71.7016 26.8052 71.9567 26.4033 72.119 25.8981C72.3044 25.3929 72.4319 24.8073 72.5015 24.1414C72.5942 23.4524 72.6522 22.7061 72.6754 21.9023L72.9493 13.623H88.5406L88.545 32.7873H81.9375L81.9331 17.3432L83.3937 18.8244H77.2963L78.6873 17.2743L78.483 22.1779C78.4135 23.8543 78.2628 25.3814 78.0309 26.7593C77.8223 28.1142 77.4861 29.2738 77.0224 30.2383C76.5587 31.2028 75.9212 31.9492 75.1097 32.4773C74.3215 32.9825 73.3129 33.2352 72.0842 33.2352C71.6437 33.2352 71.1452 33.1892 70.5888 33.0974C70.0556 33.0285 69.4876 32.9251 68.8848 32.7873Z" fill="white"/>
+</svg>
+        <p class="footer-desc">Лидер VR-образования для детей в России.<br>16 лет · 128 франшиз в 52 регионах · 1,3 млн детей в год.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Инвесторам</div>
+        <div class="footer-links">
+          <a href="mailto:info@altairika.com">info@altairika.com</a>
+          <a href="https://altairika.ru" target="_blank">altairika.ru</a>
+          <a href="#" onclick="openModal('login');return false;">Вход в датарум →</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Юридическое лицо</div>
+        <div class="footer-links">
+          <span style="font-size:15px;font-weight:600;color:#fff">АО «Альтаирика»</span>
+          <a href="https://altairika.ru/privacy" target="_blank">Политика конфиденциальности</a>
+          <a href="https://invest.altairika.ru/llms.txt" target="_blank">llms.txt</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Оператор сайта — АО «Альтаирика». Материалы носят информационный характер и не являются публичной офертой (п. 2 ст. 437 ГК РФ), инвестиционной рекомендацией или рекламой ценных бумаг. Инвестиции связаны с риском потери вложенных средств.</p>
+      <p style="margin-top:10px">© АО «Альтаирика» · 2026 · invest.altairika.ru</p>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL APPLY -->
+<div class="modal-overlay" id="applyOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('apply')">✕</button>
+    <div class="modal-step active" id="applyStep1">
+      <h3>Оставить контакт</h3>
+      <div class="modal-sub">Шаг 1 из 2 · ~5 минут</div>
+      <div class="field-group"><label>Имя *</label><input class="field" type="text" id="applyName" autocomplete="name" required placeholder="Иван"></div>
+      <div class="field-group"><label>Телефон *</label><input class="field" type="tel" id="applyPhone" autocomplete="tel" inputmode="numeric" pattern="[\+\d\s\-\(\)]{10,20}" required placeholder="+7 (___) ___-__-__" oninput="this.value = this.value.replace(/[^0-9]/g, '');"></div>
+      <div class="field-group"><label>Email *</label><input class="field" type="email" id="applyEmail" autocomplete="email" required placeholder="email@example.com"></div>
+      <div class="field-group"><label>Удобный канал</label>
+        <div class="toggle-group">
+          <label class="toggle-btn"><input type="radio" name="channel" value="phone" checked><span>Телефон</span></label>
+          <label class="toggle-btn"><input type="radio" name="channel" value="telegram"><span>Telegram</span></label>
+          <label class="toggle-btn"><input type="radio" name="channel" value="whatsapp"><span>WhatsApp</span></label>
+        </div>
+      </div>
+      <div class="form-check">
+        <input type="checkbox" id="consent" checked>
+        <label for="consent">Я соглашаюсь на обработку персональных данных в соответствии с <a href="https://altairika.ru/privacy" target="_blank">политикой конфиденциальности</a>. Информация на сайте не является публичной офертой.</label>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="applyNext()">Далее →</button>
+    </div>
+    <div class="modal-step" id="applyStep2">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+        <button class="btn btn-outline" style="height:36px;padding:0 16px;font-size:14px;border-radius:14px;flex-shrink:0" onclick="applyBack()">← Назад</button>
+        <div class="modal-sub" style="margin-bottom:0">Шаг 2 из 2</div>
+      </div>
+      <div class="field-group"><label>Сумма инвестиций *</label>
+        <select class="field" id="applyAmount" required><option value="">Выберите диапазон</option><option>до 1 млн ₽</option><option>1–5 млн ₽</option><option>5–10 млн ₽</option><option>10–20 млн ₽</option><option>более 20 млн ₽</option></select>
+      </div>
+      <div class="field-group"><label>Инвестировали ли ранее в компании? Если да — какие и сколько</label><textarea class="field" id="applyPrior" placeholder="Например, венчурные сделки, прямые инвестиции, суммы и так далее"></textarea></div>
+      <div class="field-group"><label>Ваша экспертиза *</label><textarea class="field" id="applyExpert" required placeholder="EdTech, AI, ритейл..."></textarea></div>
+      <div class="field-group"><label>Есть ли аккредитация инвестора в Московском венчурном фонде (МВФ)?</label>
+        <div class="toggle-group">
+          <label class="toggle-btn"><input type="radio" name="mvf" value="yes"><span>Да</span></label>
+          <label class="toggle-btn"><input type="radio" name="mvf" value="no" checked><span>Нет</span></label>
+          <label class="toggle-btn"><input type="radio" name="mvf" value="unknown"><span>Не знаю</span></label>
+        </div>
+      </div>
+      <div class="field-group"><label>Хотите получить кэшбэк по НДФЛ?</label>
+        <div class="toggle-group">
+          <label class="toggle-btn"><input type="radio" name="ndfl" value="yes"><span>Да, интересно</span></label>
+          <label class="toggle-btn"><input type="radio" name="ndfl" value="no" checked><span>Нет</span></label>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="applySubmit()">Отправить →</button>
+    </div>
+    <div class="modal-step" id="applySuccess">
+      <div class="modal-success">
+        <h3>Спасибо!<br>Свяжемся с вами</h3>
+        <p style="margin-top:12px;color:var(--text-body)">Пришлём NDA и доступ к датаруму. В течение недели с вами свяжется основатель.</p>
+        <button class="btn btn-primary" style="margin-top:24px" onclick="closeModal('apply')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LOGIN -->
+<div class="modal-overlay" id="loginOverlay">
+  <div class="modal" style="max-width:400px">
+    <button class="modal-close" onclick="closeModal('login')">✕</button>
+    <h3>Вход для акционеров</h3>
+    <div class="modal-sub">Для действующих акционеров. Доступ выдаёт компания.</div>
+    <div class="field-group"><label>Email</label><input class="field" type="email" autocomplete="email" placeholder="email@example.com"></div>
+    <div class="field-group">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+        <label style="margin-bottom:0">Пароль</label>
+        <a href="#apply" onclick="closeModal('login');" style="font-size:14px;color:var(--purple);text-decoration:none">Забыли пароль?</a>
+      </div>
+      <input class="field" type="password" autocomplete="current-password" placeholder="••••••••">
+    </div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center">Войти →</button>
+    <p style="font-size:14px;color:var(--text-muted);text-align:center;margin-top:10px">Нет доступа? <a href="#apply" onclick="closeModal('login');" style="color:var(--purple)">Оставьте заявку на участие</a> — выдадим после NDA.</p>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- COOKIE -->
+<div class="cookie" id="cookie">
+  <span>Мы используем cookie для корректной работы сайта и аналитики. Продолжая, вы соглашаетесь с обработкой данных согласно <a href="https://altairika.ru/privacy" target="_blank">политике конфиденциальности</a>.</span>
+  <button class="btn btn-outline" onclick="document.getElementById('cookie').style.display='none'">Принять</button>
+</div>
+
+<script>
+// Back to top
+window.addEventListener('scroll', () => {
+  document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 400);
+}, {passive:true});
+
+// Fade-up
+document.addEventListener('DOMContentLoaded', () => {
+  const obs = new IntersectionObserver(
+    es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.08 }
+  );
+  document.querySelectorAll('.fade-up').forEach(el => {
+    obs.observe(el);
+    if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
+  });
+  // Active nav
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+  }, { passive:true });
+});
+
+// Phone mask
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id !== 'applyPhone' && t.id !== 'inlinePhone') return;
+  let v = t.value.replace(/\D/g,'');
+  if (!v) return;
+  if (v[0]==='7'||v[0]==='8') v='7'+v.slice(1); else v='7'+v;
+  let r='+7';
+  if(v.length>1) r+=' ('+v.substring(1,4);
+  if(v.length>4) r+=') '+v.substring(4,7);
+  if(v.length>7) r+='-'+v.substring(7,9);
+  if(v.length>9) r+='-'+v.substring(9,11);
+  t.value=r;
+});
+
+// Burger
+function toggleMobMenu() {
+  document.getElementById('mobMenu').classList.toggle('open');
+}
+function closeMobMenu() {
+  document.getElementById('mobMenu').classList.remove('open');
+}
+
+// Modals
+function openModal(t) {
+  document.getElementById(t+'Overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(t) {
+  document.getElementById(t+'Overlay').classList.remove('open');
+  document.body.style.overflow='';
+  if (t==='apply') {
+    ['applyStep1','applyStep2','applySuccess'].forEach(id => document.getElementById(id).classList.remove('active'));
+    document.getElementById('applyStep1').classList.add('active');
+  }
+}
+function applyNext() {
+  const n=document.getElementById('applyName').value.trim();
+  const p=document.getElementById('applyPhone').value.trim();
+  const em=document.getElementById('applyEmail').value.trim();
+  if(!n){alert('Пожалуйста, введите имя');return;}
+  if(!p||p.replace(/\D/g,'').length<10){alert('Пожалуйста, введите корректный номер телефона (не менее 10 цифр)');return;}
+  if(!em){alert('Пожалуйста, введите email');return;}
+  if(!/^[^@]+@[^@]+\.[^@]+$/.test(em)){alert('Пожалуйста, введите корректный email');return;}
+  document.getElementById('applyStep1').classList.remove('active');
+  document.getElementById('applyStep2').classList.add('active');
+}
+function applyBack() {
+  document.getElementById('applyStep2').classList.remove('active');
+  document.getElementById('applyStep1').classList.add('active');
+}
+function applySubmit() {
+  const s=document.getElementById('applyAmount');
+  const x=document.getElementById('applyExpert');
+  if(s&&!s.value){alert('Пожалуйста, выберите сумму инвестиций');return;}
+  if(x&&!x.value.trim()){alert('Пожалуйста, опишите вашу экспертизу');return;}
+  document.getElementById('applyStep2').classList.remove('active');
+  document.getElementById('applySuccess').classList.add('active');
+}
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if(e.target===o){o.classList.remove('open');document.body.style.overflow='';} });
+});
+
+// Inline form
+function inlineNext() {
+  const n=document.getElementById('inlineName').value.trim();
+  const p=document.getElementById('inlinePhone').value.trim();
+  const em=document.getElementById('inlineEmail').value.trim();
+  if(!n){alert('Пожалуйста, введите имя');return;}
+  if(!p||p.replace(/\D/g,'').length<10){alert('Пожалуйста, введите корректный номер телефона (не менее 10 цифр)');return;}
+  if(!em){alert('Пожалуйста, введите email');return;}
+  if(!/^[^@]+@[^@]+\.[^@]+$/.test(em)){alert('Пожалуйста, введите корректный email');return;}
+  document.getElementById('inlineStep1').style.display='none';
+  document.getElementById('inlineStep2').style.display='block';
+}
+function inlineBack() {
+  document.getElementById('inlineStep2').style.display='none';
+  document.getElementById('inlineStep1').style.display='block';
+}
+function inlineSubmit() {
+  const s=document.getElementById('inlineAmount');
+  const x=document.getElementById('inlineExpert');
+  if(s&&!s.value){alert('Пожалуйста, выберите сумму инвестиций');return;}
+  if(x&&!x.value.trim()){alert('Пожалуйста, опишите вашу экспертизу');return;}
+  document.getElementById('inlineStep2').style.display='none';
+  document.getElementById('inlineSuccess').style.display='block';
+}
+</script>
+</body>
+</html>
